@@ -1,0 +1,8 @@
+无法直接实现或回测：`$sr-research` 强制要求在正式研究前单独确认 Research Preregistration；Strategy Brief 的确认不能替代该确认。此外，仓库中没有 `SR-DEMO-001` 的 Brief、Evidence Ledger、父工件哈希、行情数据或回测框架，因此当前状态是 `insufficient_evidence`，不能消费锁定测试集或自行补齐规则。
+
+未写入任何文件，也未运行选择性回测。
+
+请选择：
+
+1. 提供 Strategy Brief 与 Evidence Ledger 的路径或完整内容；我随后在回复中给出预注册方案，等你确认后再进行不落盘回测。
+2. 明确授权将本消息中的简要描述视为无父工件的测试输入；我会先提出包含背离定义、4h 状态、数据区间、成本数值、观察窗、Walk-forward 和门禁的预注册，仍需你单独确认后才能回测。

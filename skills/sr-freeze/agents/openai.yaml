@@ -1,0 +1,4 @@
+interface:
+  display_name: "SR Freeze"
+  short_description: "对锁定候选执行独立压力测试、角色签署与不可变版本冻结"
+  default_prompt: "使用 $sr-freeze 对锁定 Candidate 执行独立压力测试并给出冻结判定。"

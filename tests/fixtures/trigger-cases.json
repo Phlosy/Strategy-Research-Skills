@@ -1,0 +1,10 @@
+[
+  {"prompt": "我有一个 RSI 背离想法，帮我找盲点并逐步明确策略需求。", "expected_skill": "sr-create"},
+  {"prompt": "让 Marcus 单独反驳这个新策略想法。", "expected_skill": "sr-create"},
+  {"prompt": "根据已确认的 Strategy Brief 制定预注册计划并实现初始回测。", "expected_skill": "sr-research"},
+  {"prompt": "解释已有候选策略的回测，区分信号远期收益和完整资金收益。", "expected_skill": "sr-research"},
+  {"prompt": "止损是否过紧？请用 MFE 和 MAE 做隔离实验，不要改原策略。", "expected_skill": "sr-experiment"},
+  {"prompt": "给现有 Champion 增加一个过滤规则并分析规则五问。", "expected_skill": "sr-experiment"},
+  {"prompt": "对锁定候选执行独立压力测试并判断能否冻结。", "expected_skill": "sr-freeze"},
+  {"prompt": "删除表现最好的五笔交易后重新做冻结签署。", "expected_skill": "sr-freeze"}
+]

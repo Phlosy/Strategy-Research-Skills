@@ -1,0 +1,4 @@
+interface:
+  display_name: "SR Experiment"
+  short_description: "隔离研究新增规则参数组合以及 MFE 和 MAE 的边际贡献"
+  default_prompt: "使用 $sr-experiment 在不修改 Champion 的隔离环境研究一个策略改动。"

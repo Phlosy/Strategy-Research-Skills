@@ -1,0 +1,4 @@
+interface:
+  display_name: "SR Create"
+  short_description: "通过多角色可见调研、真实来源核验与用户交互创建策略需求"
+  default_prompt: "使用 $sr-create 通过默认中文的多角色调研创建并确认 Strategy Brief。"
