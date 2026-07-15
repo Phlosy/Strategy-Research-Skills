@@ -1,0 +1,4 @@
+interface:
+  display_name: "SR Research"
+  short_description: "预注册并实现初始策略研究、走步回测与完整候选收益报告"
+  default_prompt: "使用 $sr-research 从已确认 Strategy Brief 预注册、实现并验证初始策略。"
