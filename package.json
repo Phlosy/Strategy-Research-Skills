@@ -1,0 +1,20 @@
+{
+  "name": "strategy-research-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Install the SR strategy research skill suite for Codex.",
+  "bin": {
+    "strategy-research-skills": "bin/install.js"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "python3 scripts/validate_suite.py"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

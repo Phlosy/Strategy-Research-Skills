@@ -80,6 +80,39 @@ Evidence Ledger 使用 `verified-primary`、`corroborated`、`single-source`、`
 
 ## 安装
 
+### 通过 GitHub 使用 npm（推荐）
+
+已安装 Node.js 18 或更高版本时，可以直接从 GitHub 下载并运行安装器，无需克隆仓库：
+
+```bash
+npx --yes --package=git+https://github.com/Phlosy/Strategy-Research-Skills.git -- strategy-research-skills
+```
+
+安装器会把四个 Skill 复制到 `$CODEX_HOME/skills`；未设置 `CODEX_HOME` 时使用 `~/.codex/skills`。复制安装不会依赖 npm 缓存，因此清理缓存后 Skill 仍然可用。
+
+更新已安装的 Skill 时显式允许覆盖：
+
+```bash
+npx --yes --package=git+https://github.com/Phlosy/Strategy-Research-Skills.git -- strategy-research-skills --force
+```
+
+只安装单个 Skill：
+
+```bash
+npx --yes --package=git+https://github.com/Phlosy/Strategy-Research-Skills.git -- strategy-research-skills --skill sr-research
+```
+
+也可以先全局安装命令，再运行它：
+
+```bash
+npm install --global git+https://github.com/Phlosy/Strategy-Research-Skills.git
+strategy-research-skills
+```
+
+安装器不会静默覆盖已有目录；如需替换已有版本，必须传入 `--force`。
+
+### 从本地仓库安装
+
 在本仓库根目录执行：
 
 ```bash
