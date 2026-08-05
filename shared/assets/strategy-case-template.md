@@ -20,6 +20,8 @@ baseline_version: null
 baseline_sha256: null
 experiment_ledger: null
 gate_status: pending
+hypothesis_family: null  # 当前机制族，用于失败转向计数
+family_attempts: 0  # 同一机制族的失败尝试次数
 unresolved_dissent: []
 ---
 

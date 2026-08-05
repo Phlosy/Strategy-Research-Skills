@@ -26,7 +26,7 @@
 
 四：交接 `$sr-freeze`：锁定 Candidate 做独立压力测试
 
-五：停止并归档：记录 `no_edge` / `insufficient_evidence` 或用户接受的停止理由
+五：停止并归档：记录 `no_edge` / `insufficient_evidence` 或用户接受的停止理由；转向新假设按 `failure-pivot-protocol.md`（外部来源驱动）
 
 ### sr-experiment
 
@@ -34,7 +34,7 @@
 
 二：发起下一个 Experiment：新 Experiment ID，并给出基于本次结果的优化路径（参数预算、观察窗、归因、样本或规则拆分）
 
-三：停止该改动并保留 Champion：记录 reject 结论
+三：停止该改动并保留 Champion：记录 reject 结论；后续转向按 `failure-pivot-protocol.md`
 
 四：补证或补充数据后重新预注册：复现失败、样本或数据不足时使用
 
@@ -100,4 +100,5 @@
 - 存在未解决分歧或证据缺口时，推荐不得跳过补证类选项直接交接，除非用户明确选择继续。
 - `$sr-experiment` 推荐交接 `$sr-freeze` 必须基于五问回答、稳定性与用户需求的综合评估，不能仅凭 verdict；未过关时推荐优化路径而不是冻结。
 - 未确认 Experiment Preregistration 时，`$sr-experiment` 不得推荐任何运行类选项，只能等待确认。
+- `no_edge` / `reject` / `insufficient_evidence` 后不允许原地重试同一机制族；转向方向必须按 `failure-pivot-protocol.md` 给出外部来源动机，并通过 `validate_pivot_proposal.py` 后再进入新预注册。
 - 推荐必须与本次实际产出一致：终态、门禁和引用文件与 Strategy Case 记录不符时，先纠正记录再给推荐。

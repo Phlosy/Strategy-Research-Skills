@@ -18,6 +18,12 @@
 - `candidate -> rejected`：冻结硬门槛失败；修改必须新建 Experiment、Candidate 和 Freeze ID。
 - `candidate -> insufficient_evidence`：冻结所需独立性、工件或测试不足；不得换名重跑同一锁定集。
 
+## 失败后的转向
+
+- `no_edge`、`reject`、`insufficient_evidence` 是研究结论，不是研究终点：按 `failure-pivot-protocol.md` 归因、检索外部证据并提出转向方向，再走新的预注册；不允许原地重试同一机制族。
+- 同一机制族连续失败 ≥2 次后，下一次同族尝试必须引用新的外部证据（≥2 个不同 EV ID）或换族；≥3 次硬停该族，除非用户明确覆盖。
+- 转向文档进入新预注册前必须通过 `validate_pivot_proposal.py`，未通过不得创建新的 Preregistration 或 Experiment。
+
 ## 状态语义
 
 - `stopped`：理论、数据或执行前提不可行，用户接受停止建议。

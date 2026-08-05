@@ -30,6 +30,7 @@
 - `source_type` 只能是 `primary` 或 `secondary`。
 - `evidence_kind` 只能是 `fact` 或 `data`。数据证据还必须有 `data_context`，记录 `provider`、`market`、`instrument`、`time_range`、`retrieved_at`、`point_in_time_visibility` 和 `snapshot_id`。
 - 账本只追加，不覆写或删除历史行。结论变化时新增 Evidence ID，并在 `notes` 中引用旧 ID。
+- 可选 `role` 字段标注证据来源角色；`shared` 或缺失表示共享证据，所有角色可引用；角色引用的非共享证据应对应其所属角色。
 - 事实陈述使用 `[EV-xxx]`；推断必须明确写“推断”，并列出支撑它的 Evidence ID。
 - 来源失效不删除旧记录；新增降级记录并更新相关工件的证据状态。
 

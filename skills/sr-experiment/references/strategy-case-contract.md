@@ -19,6 +19,7 @@ Strategy Case 是四个 SR Skill 的最小共享状态，不是把全部研究�
 - `baseline_version`、`baseline_sha256`: 当前不可变基线；尚未形成时为 null。
 - `experiment_ledger`: 追加式实验索引路径；创建阶段可以为 null。
 - `gate_status`: 当前阶段门禁，例如 `pending`、`edge_supported`、`no_edge` 或 `insufficient_evidence`。
+- `hypothesis_family`、`family_attempts`: 可选；记录当前机制族与同族失败次数，供 `validate_pivot_proposal.py` 判断是否需要换族或补外部证据。
 - `unresolved_dissent`: 未解决角色异议的稳定引用，后续阶段不得静默删除。
 
 ## 工件边界
