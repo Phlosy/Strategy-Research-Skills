@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""data.fetch_raw — download raw data (stub unless adapter configured; never fake data)."""
+"""data.fetch_raw — download/copy raw data into project data dir (never fake data)."""
 
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
-from interface import stub_exit
+from interface import MissingAdapterError, load_adapter
 
 
 def main(argv=None) -> int:
@@ -17,7 +18,14 @@ def main(argv=None) -> int:
     parser.add_argument("--out", required=True)
     parser.add_argument("--config", default=None)
     args = parser.parse_args(argv)
-    return stub_exit(args.provider, args.market, "fetch_raw", Path(args.config) if args.config else None)
+    try:
+        adapter = load_adapter(args.provider, args.market, Path(args.config) if args.config else None)
+        adapter.fetch_raw(args.dataset, Path(args.out))
+        print(f"OK: {args.dataset} -> {args.out}")
+        return 0
+    except MissingAdapterError as error:
+        print(f"STUB: fetch_raw not executed — {error}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

@@ -59,6 +59,9 @@ def validate_signoffs(assignment_path, artifacts_dir, case_path=None) -> tuple[b
                 for field in ("overridden_rule_id", "reason", "original_veto", "recorded_at"):
                     if override.get(field) in (None, ""):
                         errors.append(f"{role}: 用户覆盖记录缺少 {field}")
+                rule_info = next((r for r in config.get("veto_rules", []) if r.get("rule_id") == veto.get("rule_id")), {})
+                if rule_info.get("integrity") and not override:
+                    errors.append(f"{role}: 完整性否决（{veto.get('rule_id')}）不得被无记录覆盖")
     if case:
         for override in case.get("user_overrides") or []:
             for field in ("overridden_rule_id", "reason", "original_veto", "recorded_at"):

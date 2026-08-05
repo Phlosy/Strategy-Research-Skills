@@ -1,1 +1,1 @@
-{"role_id":"fundamental_analyst","artifact_type":"fundamental-causal-chain","signoff_allowed":false,"required_fields":["fundamental_causal_chain","disclosure_availability","stock_flows","valuation","disclosure_times"]}
+{"role_id":"fundamental_analyst","artifact_type":"fundamental-causal-chain","signoff_allowed":false,"required_fields":["fundamental_causal_chain","disclosure_availability","stock_flows","valuation","disclosure_times"],"allowed_extra_fields":["notes","evidence_ids"]}

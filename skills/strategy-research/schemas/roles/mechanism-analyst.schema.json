@@ -1,1 +1,1 @@
-{"role_id":"mechanism_analyst","artifact_type":"mechanism-map","signoff_allowed":false,"required_fields":["mechanism_chain","support_evidence","opposing_evidence","alternative_mechanisms","necessary_conditions","falsifiable_prediction","withdraw_condition"]}
+{"role_id":"mechanism_analyst","artifact_type":"mechanism-map","signoff_allowed":false,"required_fields":["mechanism_chain","support_evidence","opposing_evidence","alternative_mechanisms","necessary_conditions","falsifiable_prediction","withdraw_condition"],"allowed_extra_fields":["notes","evidence_ids","confidence"]}

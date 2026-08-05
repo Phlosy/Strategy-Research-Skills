@@ -35,6 +35,18 @@ class ProviderAdapter(abc.ABC):
 
 
 def load_adapter(provider: str, market: str, project_config: Path | None = None):
+    try:
+        import provider_registry
+        import providers.fixture_provider
+        import providers.local_file_provider
+
+        providers.fixture_provider.register_provider()
+        providers.local_file_provider.register_provider()
+        cls = provider_registry.resolve(provider)
+        if cls is not None:
+            return cls(market=market)
+    except ImportError:
+        pass
     candidates = []
     if project_config is not None:
         candidates.append(project_config / f"adapters/{provider}_{market}.py")

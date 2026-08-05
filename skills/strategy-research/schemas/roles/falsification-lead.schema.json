@@ -1,1 +1,1 @@
-{"role_id":"falsification_lead","artifact_type":"falsification-matrix","signoff_allowed":false,"required_fields":["baseline_ladder","alternative_explanations","negative_controls","failure_conditions","minimal_verification","evidence_needed","update_rule"]}
+{"role_id":"falsification_lead","artifact_type":"falsification-matrix","signoff_allowed":false,"required_fields":["baseline_ladder","alternative_explanations","negative_controls","failure_conditions","minimal_verification","evidence_needed","update_rule"],"allowed_extra_fields":["notes","evidence_ids","summary"]}

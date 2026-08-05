@@ -41,6 +41,10 @@ def validate_artifact(artifact_path, role_id, schemas_root: Path) -> tuple[bool,
         value = artifact.get(field)
         if value in (None, "", [], {}):
             errors.append(f"缺少必需字段 {field}")
+    allowed = {"artifact_type", "role_id"} | set(schema.get("required_fields", [])) | set(schema.get("allowed_extra_fields", []))
+    unexpected = sorted(set(artifact.keys()) - allowed)
+    if unexpected:
+        errors.append(f"包含 Schema 未允许的字段（可能越界）: {', '.join(unexpected)}")
     return (len(errors) == 0), errors
 
 

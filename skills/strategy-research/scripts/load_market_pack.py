@@ -47,7 +47,12 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--market", required=True)
     parser.add_argument("--out", default=None, help="写出合并后的 Market Pack 上下文 YAML")
+    parser.add_argument("--role", default=None, help="内置工具权限：role_id 必须允许 market_pack.read")
     args = parser.parse_args(argv)
+    if args.role:
+        import sr_tools
+
+        sr_tools.guard(args.role, "market_pack.read", None)
     try:
         pack = load_market_pack(args.market)
     except ValueError as error:

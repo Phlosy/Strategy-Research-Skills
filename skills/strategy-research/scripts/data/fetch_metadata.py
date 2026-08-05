@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""data.fetch_metadata — return dataset metadata (stub unless adapter configured)."""
+"""data.fetch_metadata — dataset metadata via provider adapter."""
 
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
-from interface import stub_exit
+from interface import MissingAdapterError, load_adapter
 
 
 def main(argv=None) -> int:
@@ -16,7 +17,13 @@ def main(argv=None) -> int:
     parser.add_argument("--dataset", required=True)
     parser.add_argument("--config", default=None)
     args = parser.parse_args(argv)
-    return stub_exit(args.provider, args.market, "fetch_metadata", Path(args.config) if args.config else None)
+    try:
+        adapter = load_adapter(args.provider, args.market, Path(args.config) if args.config else None)
+        print(adapter.fetch_metadata(args.dataset))
+        return 0
+    except MissingAdapterError as error:
+        print(f"STUB: fetch_metadata not executed — {error}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":

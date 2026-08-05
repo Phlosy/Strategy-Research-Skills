@@ -105,6 +105,12 @@ def main():
             "mechanism_analyst",
         ],
         [sys.executable, "skills/strategy-research/scripts/load_market_pack.py", "--market", "crypto"],
+        [
+            sys.executable,
+            "skills/strategy-research/scripts/validate_market_pack.py",
+            "--market",
+            "crypto",
+        ],
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
     ]
     npm = shutil.which("npm")
@@ -213,9 +219,18 @@ def main():
     if validator is None:
         print("ERROR: Skill Creator quick_validate.py was not found", file=sys.stderr)
         return 1
-    for skill in SKILLS:
-        if run([sys.executable, str(validator), str(root / "skills" / skill)], root):
-            return 1
+    try:
+        import yaml  # noqa: F401
+    except ModuleNotFoundError:
+        print(
+            "WARN: PyYAML 不可用，跳过外部 quick_validate（frontmatter 契约由 "
+            "tests/test_skill_contracts.py 覆盖）。安装 requirements-dev.txt 可启用。",
+            file=sys.stderr,
+        )
+    else:
+        for skill in SKILLS:
+            if run([sys.executable, str(validator), str(root / "skills" / skill)], root):
+                return 1
     print("OK: validation suite passed")
     return 0
 
