@@ -80,18 +80,44 @@ Evidence Ledger 使用 `verified-primary`、`corroborated`、`single-source`、`
 
 ## 安装
 
-在本仓库根目录执行：
+每个 Skill 都是自包含的 `SKILL.md` 目录；安装器只复制 `skills/` 下的四个目录，不把维护用的 `shared/` 带入 Agent 运行时。需要 Node.js 18+。
+
+从 npm 安装到当前用户的 Codex：
 
 ```bash
-mkdir -p "$HOME/.codex/skills"
-for skill in skills/sr-*; do
-  ln -sfn "$(pwd)/$skill" "$HOME/.codex/skills/$(basename "$skill")"
-done
+npx --yes strategy-research-skills install --agent codex
 ```
 
-也可以只复制需要的单个 `skills/sr-*` 目录。每个 Skill 自带运行时 references、assets 和验证脚本，单独安装不依赖仓库级 `shared/`。
+从 GitHub 直接安装（无需先 clone）：
 
-刷新 Codex 会话后，可以这样使用：
+```bash
+npx --yes github:Phlosy/Strategy-Research-Skills install --agent codex
+```
+
+通过 `--agent` 和 `--scope` 选择常见 Agent 的目录：
+
+| Agent | 用户级默认目录 | 项目级目录 |
+|---|---|---|
+| `codex` / `openai` | `~/.codex/skills`（尊重 `$CODEX_HOME`） | `.codex/skills` |
+| `claude` / `claude-code` | `~/.claude/skills` | `.claude/skills` |
+| `cursor` | `~/.cursor/skills` | `.cursor/skills` |
+| `gemini` / `gemini-cli` | `~/.gemini/skills` | `.gemini/skills` |
+| `generic` | `~/.agents/skills`（尊重 `$AGENT_SKILLS_HOME`） | `.agents/skills` |
+
+例如安装到当前项目的 Claude Code，或只安装一个入口：
+
+```bash
+npx --yes strategy-research-skills install --agent claude --scope project
+npx --yes strategy-research-skills install --agent codex --skill sr-create
+```
+
+其他遵循 `SKILL.md` 目录约定的 Agent，使用显式目标目录：
+
+```bash
+npx --yes strategy-research-skills install --target /path/to/agent/skills
+```
+
+安装器默认不覆盖已有目录；升级时显式使用 `--force`。可用 `targets --scope user|project` 查看路径，或用 `--dry-run` 预览变更。安装完成后刷新 Agent 会话，然后可以这样使用：
 
 ```text
 使用 $sr-create 研究一个 ETH 1 小时 RSI 底背离策略，先让不同角色各自给意见。
@@ -99,6 +125,14 @@ done
 使用 $sr-experiment 判断当前止损是否过紧，不要修改 Champion。
 使用 $sr-freeze 对锁定 Candidate 执行独立压力测试。
 ```
+
+发布者更新版本后可执行 `npm publish`；GitHub 安装始终读取仓库默认分支的 `package.json` 和 `skills/`，npm 安装则读取已发布版本。建议发布前运行下方完整验证，并使用 Git tag 对齐 npm 版本。
+
+## 流程覆盖与边界
+
+当前流程完整覆盖策略研究闭环：想法澄清、来源核验、多角色质询、预注册、原始信号门禁、状态/退出/组合分层、隔离增量实验、独立冻结，以及 `stopped`、`no_edge`、`rejected` 和 `insufficient_evidence` 分支。每次交接保留 `strategy_id`、父工件 SHA-256、Evidence ID、探索标签和语言偏好。
+
+以下内容明确不在本项目覆盖范围内：交易所写操作、部署、实盘/纸面交易执行、运行监控、告警、密钥管理和灾备。Frozen Release 是不可变研究版本，不是生产上线许可；若需要这些能力，应另建经过运维和风险审批的部署/监控流程。
 
 ## 迁移
 
@@ -125,6 +159,7 @@ done
 ```bash
 python scripts/sync_shared_resources.py --check
 python -m unittest discover -s tests -p 'test_*.py'
+npm test
 python scripts/validate_suite.py
 ```
 

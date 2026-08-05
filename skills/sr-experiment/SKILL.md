@@ -13,6 +13,7 @@ description: 在不修改正式 Champion 的隔离环境中，研究回测结果
 - `output_state: challenger`
 - 输入：可复现 Champion、Candidate Report、代码/配置/数据哈希和一个实验假设。
 - 输出：Experiment Preregistration、隔离工件、Experiment Report，以及 `promote | reject | insufficient_evidence`。
+- 终态：实验工件先落为 `challenger`；`promote` 创建带新父哈希的 `candidate`，`reject` 进入 `rejected`，证据不足进入 `insufficient_evidence`；Champion 始终不变。
 - `exploratory` 是 Case 属性，不是第四种 verdict。
 
 开始时读取：

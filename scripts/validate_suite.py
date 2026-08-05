@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -43,6 +44,11 @@ def main():
         ],
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
     ]
+    npm = shutil.which("npm")
+    if npm is None:
+        print("ERROR: npm is required to validate the cross-agent installer", file=sys.stderr)
+        return 1
+    commands.append([npm, "test"])
     for command in commands:
         if run(command, root):
             return 1

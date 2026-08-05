@@ -12,6 +12,7 @@ description: 通过带固定英文名字的多角色中文群组调研，把新�
 - `input_state: idea`
 - `output_state: draft`
 - 最终交付：Strategy Brief、Strategy Case 更新和追加式 Evidence Ledger。
+- 终态：用户确认后为 `draft`；用户接受停止建议为 `stopped`；用户覆盖停止建议时仍为 `draft`，但必须继承 `exploratory: true`。
 - 决策权属于用户；Alex 只推荐，不替用户确认。
 - 只研究和定义策略，不写策略代码、不运行选择性回测、不承诺收益。
 

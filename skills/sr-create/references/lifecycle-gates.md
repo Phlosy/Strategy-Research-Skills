@@ -8,13 +8,23 @@
 - `challenger -> candidate`：实验结论为 `promote` 时创建新的 Candidate 版本；不得覆盖 Champion。
 - `candidate -> frozen`：SR Freeze 对锁定候选、独立数据和预先门槛完成验证。
 
-## 终止与特殊状态
+## 终止与证据不足路径
+
+- `idea -> stopped`、`draft -> stopped`：用户接受停止建议，保留停止理由和已有证据。
+- `draft -> no_edge`：原始信号未通过预测信息门禁；不得继续研究依赖它的状态、退出或组合。
+- `draft -> insufficient_evidence`：数据、样本或工具不足以判断；不得写成 `no_edge` 或成功。
+- `challenger -> rejected`：实验的预注册主要门槛失败；Champion 保持不变。
+- `challenger -> insufficient_evidence`：实验无法可靠区分通过或失败；保留所有已尝试结果。
+- `candidate -> rejected`：冻结硬门槛失败；修改必须新建 Experiment、Candidate 和 Freeze ID。
+- `candidate -> insufficient_evidence`：冻结所需独立性、工件或测试不足；不得换名重跑同一锁定集。
+
+## 状态语义
 
 - `stopped`：理论、数据或执行前提不可行，用户接受停止建议。
 - `exploratory`：用户在停止建议后仍要求探索；标签必须跨阶段继承，不能伪装成确认性结果。
 - `no_edge`：原始信号没有可复现预测信息；跳过依赖它的状态、退出、组合和冻结研究。
 - `insufficient_evidence`：样本、工具、数据或关键测试不足；不得改写成 `no_edge` 或成功。
-- `rejected`：Candidate 或 Freeze 未通过预注册门槛。
+- `rejected`：Candidate 或 Freeze 未通过预注册门槛；原 Candidate 仍可作为新 Experiment 的只读父版本，但不能复用失败的 Freeze ID。
 
 ## 禁止转换
 

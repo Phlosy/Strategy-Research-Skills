@@ -13,6 +13,7 @@ description: 对锁定的策略 Candidate、独立数据和预先定义门槛执
 - `output_state: frozen`
 - 输入：锁定 Candidate 及 SHA-256、独立数据及 SHA-256、Freeze ID、预先门槛和完整复现环境。
 - 输出：Freeze Contract、原始压力测试工件、四方签署和 Frozen Release。
+- 终态：全部关键门禁通过为 `frozen`；硬门槛失败为 `rejected`；工件、工具或独立性不足为 `insufficient_evidence`。后两者都必须用新的 Experiment/Candidate/Freeze ID 改进，不能重写本次冻结。
 - verdict 只能是 `frozen | rejected | insufficient_evidence`。
 - 不部署、不下单、不修改 Champion 或 Candidate。
 

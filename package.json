@@ -1,0 +1,37 @@
+{
+  "name": "strategy-research-skills",
+  "version": "0.1.0",
+  "description": "Portable Agent Skills for an auditable quantitative strategy research lifecycle",
+  "type": "commonjs",
+  "bin": {
+    "strategy-research-skills": "bin/install.js"
+  },
+  "files": [
+    "bin/install.js",
+    "skills/",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Phlosy/Strategy-Research-Skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Phlosy/Strategy-Research-Skills/issues"
+  },
+  "homepage": "https://github.com/Phlosy/Strategy-Research-Skills#readme",
+  "keywords": [
+    "agent-skills",
+    "codex",
+    "claude-code",
+    "cursor",
+    "gemini-cli",
+    "quantitative-trading",
+    "strategy-research"
+  ],
+  "scripts": {
+    "test": "node --test tests/installer.test.js"
+  }
+}

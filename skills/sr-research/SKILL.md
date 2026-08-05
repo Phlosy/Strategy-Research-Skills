@@ -13,6 +13,7 @@ description: 将已确认的 Strategy Brief 或明确策略需求预注册为可
 - `output_state: candidate`
 - 接受：已确认 Strategy Brief；也可把旧 `strategy-research/v1` 工件作为只读来源导入。
 - 输出：Research Preregistration、可复现代码与工件、Candidate Report，或 `no_edge` / `insufficient_evidence` 报告。
+- 终态：形成可复现候选为 `candidate`；原始信号失败为 `no_edge`；证据不足为 `insufficient_evidence`；前提不可行且用户接受停止为 `stopped`。
 - 看到结果后产生的新规则、参数或组合只能登记 Experiment Request，不能在本次运行继续搜索。
 
 开始时读取：

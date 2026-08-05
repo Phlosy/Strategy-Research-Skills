@@ -19,6 +19,20 @@ class LifecycleHandoffTests(unittest.TestCase):
         for forbidden in ("frozen -> candidate: forbidden", "rejected -> frozen: forbidden"):
             self.assertIn(forbidden, text)
 
+    def test_lifecycle_contract_covers_terminal_and_insufficient_paths(self):
+        text = (ROOT / "shared/references/lifecycle-gates.md").read_text(encoding="utf-8")
+        for transition in (
+            "idea -> stopped",
+            "draft -> stopped",
+            "draft -> no_edge",
+            "draft -> insufficient_evidence",
+            "challenger -> rejected",
+            "challenger -> insufficient_evidence",
+            "candidate -> rejected",
+            "candidate -> insufficient_evidence",
+        ):
+            self.assertIn(transition, text)
+
     def test_each_skill_declares_input_output_and_stop_boundary(self):
         expected = {
             "sr-create": ("idea", "draft"),
