@@ -3,57 +3,55 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / "skills/strategy-research"
 
 
-class LifecycleHandoffTests(unittest.TestCase):
-    def test_lifecycle_contract_has_allowed_and_forbidden_transitions(self):
-        text = (ROOT / "shared/references/lifecycle-gates.md").read_text(encoding="utf-8")
-        for transition in (
-            "idea -> draft",
-            "draft -> candidate",
-            "candidate -> challenger",
-            "challenger -> candidate",
-            "candidate -> frozen",
+class LifecycleClosureTests(unittest.TestCase):
+    def assertContains(self, relative, fragments):
+        text = (SKILL / relative).read_text(encoding="utf-8")
+        for fragment in fragments:
+            self.assertIn(fragment, text, f"{relative}: missing {fragment}")
+
+    def test_idea_lifecycle_statuses_defined(self):
+        self.assertContains(
+            "references/lifecycle-and-closure.md",
+            ["active", "paused", "blocked", "closure_proposed", "closed", "superseded"],
+        )
+
+    def test_closure_results_defined(self):
+        self.assertContains(
+            "references/lifecycle-and-closure.md",
+            ["frozen", "no_edge", "insufficient_evidence", "exhausted", "stopped_by_user"],
+        )
+
+    def test_forbidden_auto_transitions(self):
+        self.assertContains(
+            "references/discussion-loop.md",
+            ["不允许 Research 自动跳到 Work", "不允许 Work 自动创建下一个 Work", "不允许 Work 自动进入 Freeze"],
+        )
+
+    def test_user_final_approval_required(self):
+        self.assertContains(
+            "references/lifecycle-and-closure.md",
+            ["closure_proposed", "用户确认后才进入 `closed`"],
+        )
+
+    def test_completion_contract_fields_in_template(self):
+        template = (SKILL / "templates/strategy-case.yaml").read_text(encoding="utf-8")
+        for field in (
+            "success_conditions",
+            "mandatory_questions",
+            "max_research_actions",
+            "max_work_actions",
+            "max_freeze_attempts",
+            "same_failure_limit",
+            "no_progress_limit",
         ):
-            self.assertIn(transition, text)
-        for forbidden in ("frozen -> candidate: forbidden", "rejected -> frozen: forbidden"):
-            self.assertIn(forbidden, text)
+            self.assertIn(field, template, f"missing {field}")
 
-    def test_lifecycle_contract_covers_terminal_and_insufficient_paths(self):
-        text = (ROOT / "shared/references/lifecycle-gates.md").read_text(encoding="utf-8")
-        for transition in (
-            "idea -> stopped",
-            "draft -> stopped",
-            "draft -> no_edge",
-            "draft -> insufficient_evidence",
-            "challenger -> rejected",
-            "challenger -> insufficient_evidence",
-            "candidate -> rejected",
-            "candidate -> insufficient_evidence",
-        ):
-            self.assertIn(transition, text)
-
-    def test_each_skill_declares_input_output_and_stop_boundary(self):
-        expected = {
-            "sr-create": ("idea", "draft"),
-            "sr-research": ("draft", "candidate"),
-            "sr-experiment": ("candidate", "challenger"),
-            "sr-freeze": ("candidate", "frozen"),
-        }
-        for skill, (input_state, output_state) in expected.items():
-            text = (ROOT / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
-            self.assertIn(f"input_state: {input_state}", text)
-            self.assertIn(f"output_state: {output_state}", text)
-            self.assertIn("停止条件", text)
-
-    def test_all_stage_templates_carry_parent_hash(self):
-        templates = [
-            ROOT / "skills/sr-research/assets/candidate-report-template.md",
-            ROOT / "skills/sr-experiment/assets/experiment-report-template.md",
-            ROOT / "skills/sr-freeze/assets/frozen-release-template.md",
-        ]
-        for template in templates:
-            self.assertIn("parent_sha256:", template.read_text(encoding="utf-8"), str(template))
+    def test_action_statuses_defined(self):
+        self.assertContains("references/work-action.md", ["supported", "rejected", "partially_supported", "inconclusive", "invalid", "blocked"])
+        self.assertContains("references/freeze-action.md", ["frozen", "rejected", "insufficient_evidence", "invalid_freeze", "cancelled"])
 
 
 if __name__ == "__main__":

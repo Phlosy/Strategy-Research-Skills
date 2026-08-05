@@ -1,0 +1,31 @@
+market_id: equities
+name: 股票
+instruments: [个股, ETF, 指数]
+
+data_contract:
+  price_adjustment: 前复权/后复权/原始价格必须分别保存并声明
+  corporate_actions: 分红、拆股、配股事件表
+  delisting: 退市证券必须保留，禁止静默删除
+  survivor_bias: 必须检查幸存者偏差
+  fundamentals_pit: 财报与基本面字段必须点时可用
+  calendar: 交易日历、停牌、盘前盘后时段
+
+execution_rules:
+  - 涨跌停与停牌期间不可成交
+  - 做空必须检查借券与融券约束
+  - 大单必须评估市场冲击
+
+risk_rules:
+  - 个股跳空与停牌复牌风险
+  - 流动性骤降与退市风险
+
+research_checklist:
+  - 复权口径是否与信号定义一致
+  - 成分股历史是否使用当时成分
+  - 财报发布时点是否在信号可见之后
+  - 停牌期间信号是否被错误成交
+
+sources:
+  primary: 交易所官方行情与公司公告
+  fallback: 经审计的日频/分钟数据供应商
+  level: primary/secondary

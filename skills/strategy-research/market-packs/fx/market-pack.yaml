@@ -1,0 +1,32 @@
+market_id: fx
+name: 外汇
+instruments: [即期, 远期, 掉期, 期权]
+
+data_contract:
+  base_quote: 基础货币与报价货币
+  spot_date: Spot Date 与结算日
+  overnight_interest: 隔夜利息
+  swap_points: Swap Points 与远期点
+  fixing: Fixing 与官方定盘价
+  trading_timezone: 交易时区与流动性时段
+  otc_quotes: 场外市场报价
+
+execution_rules:
+  - 报价为点差制，禁止默认中间价成交
+  - 隔夜利息与展期成本
+  - 非流动性时段滑点放大
+
+risk_rules:
+  - 央行干预与资本管制
+  - 结算时区错配
+  - 跳空与流动性断层
+
+research_checklist:
+  - 价格时间戳是否按结算日对齐
+  - Fixing 是否使用官方定盘
+  - 掉期点是否正确折算
+
+sources:
+  primary: 央行、主要交易平台与清算所
+  fallback: 经审计的 FX 数据服务
+  level: primary/secondary

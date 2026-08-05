@@ -1,0 +1,1 @@
+{"artifact_type":"signoff","status_enum":["pass","conditional_pass","fail","not_applicable","insufficient_evidence"],"veto_required_fields":["domain","rule_id","evidence_ids","reason","remediation"],"override_required_fields":["overridden_rule_id","reason","original_veto","recorded_at"]}

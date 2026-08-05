@@ -1,0 +1,9 @@
+{
+  "artifact_type": "opinion",
+  "role_id": "mechanism_analyst",
+  "观点": "支持",
+  "事实": ["EV-001"],
+  "推断": "机制推断",
+  "最强反证": "无",
+  "建议实验": "预注册"
+}

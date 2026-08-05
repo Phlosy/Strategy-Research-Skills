@@ -1,0 +1,12 @@
+{
+  "artifact_type": "mechanism-map",
+  "role_id": "mechanism_analyst",
+  "mechanism_chain": "信息如何进入价格：订单流不平衡 -> 短期供需失衡 -> 价格路径影响 -> 可交易收益来源",
+  "support_evidence": ["EV-001"],
+  "opposing_evidence": ["EV-003"],
+  "alternative_mechanisms": ["波动率聚集替代解释"],
+  "necessary_conditions": ["信息到达必须可观察"],
+  "falsifiable_prediction": "若机制成立，成交量异常后 24H 波动率应系统性抬升",
+  "withdraw_condition": "条件波动率 CRPS 无改善时撤回机制判断",
+  "confidence": "medium"
+}

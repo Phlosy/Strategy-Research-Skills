@@ -1,0 +1,1 @@
+{"role_id":"reproducibility_auditor","artifact_type":"reproduction-manifest","signoff_allowed":true,"required_fields":["implementation_trace","reproduction_manifest","code_hash","config_hash","data_hash","seed","tests","workspace_isolation","immutability","signoff","veto"]}

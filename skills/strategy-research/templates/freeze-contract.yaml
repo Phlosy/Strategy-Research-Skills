@@ -1,0 +1,36 @@
+freeze_id: FREEZE-XXX
+idea_id: IDEA-XXX
+candidate_id: CANDIDATE-XXX
+candidate_hash: REPLACE_ME
+
+no_retuning: true
+
+independent_data:
+  data: 独立数据描述
+  hash: REPLACE_ME
+
+thresholds:
+  关键门槛: REPLACE_ME
+
+random_seed: 0
+
+stress_matrix:
+  - 费用增加 50%
+  - 滑点放大 2 倍
+  - 延迟一根 K 线
+  - 参数扰动
+  - 删除最佳五笔交易
+  - 改变开始日期
+  - 分年度验证
+  - 分标的验证
+  - 蒙特卡洛
+
+required_signatories:
+  - data_steward
+  - statistical_methodologist
+  - execution_analyst
+  - risk_analyst
+  - reproducibility_auditor
+  - falsification_lead
+
+user_confirmed_at: null

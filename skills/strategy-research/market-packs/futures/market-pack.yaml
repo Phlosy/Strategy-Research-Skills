@@ -1,0 +1,33 @@
+market_id: futures
+name: 期货
+instruments: [商品期货, 金融期货, 指数期货]
+
+data_contract:
+  contract_code: 合约代码与到期日
+  dominant_contract: 主力合约定义必须可复现
+  continuous_contract: 连续合约构造方法与换月规则
+  basis: 基差与期限结构
+  margin: 保证金与维持保证金
+  delivery: 交割规则
+  price_limit: 涨跌停
+  night_session: 夜盘时段
+  multiplier: 合约乘数
+
+execution_rules:
+  - 展期成本必须计入
+  - 换月时信号与仓位必须映射到新合约
+  - 强平与保证金追缴规则
+
+risk_rules:
+  - 保证金不足导致的强平风险
+  - 连续涨跌停无法平仓风险
+
+research_checklist:
+  - 主力合约切换时点是否引入前视
+  - 连续合约拼接是否造成虚假收益
+  - 展期与保证金占用是否建模
+
+sources:
+  primary: 交易所官方合约规格与结算数据
+  fallback: 经审计的连续合约供应商
+  level: primary/secondary

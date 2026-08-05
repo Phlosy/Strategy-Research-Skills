@@ -1,0 +1,1 @@
+{"role_id":"risk_analyst","artifact_type":"risk-decomposition","signoff_allowed":true,"required_fields":["quantile_loss","max_drawdown","loss_streak","delete_best_n","concentration","regime_conditional_risk","stress_scenarios","power_limits","signoff","veto"]}

@@ -1,0 +1,33 @@
+market_id: options
+name: 期权
+instruments: [个股期权, 指数期权, 期货期权, 加密货币期权]
+
+data_contract:
+  chain_snapshot: 完整期权链快照（行权价、到期日、看涨看跌）
+  exercise_style: 美式/欧式
+  iv_surface: 隐含波动率与波动率曲面
+  greeks: Greeks
+  bid_ask: bid/ask 与盘中成交
+  open_interest: 成交与持仓
+
+execution_rules:
+  - 禁止默认按中间价全部成交
+  - 早行权与指派风险必须处理
+  - Pin Risk 必须评估
+  - 波动率与流动性过滤
+
+risk_rules:
+  - 到期日 gamma/theta 风险
+  - 行权指派与交割风险
+  - 深度虚值流动性缺失
+
+research_checklist:
+  - 期权链快照是否点时可用
+  - IV 是否用收盘后数据回填
+  - 成交价是否使用可成交的 bid/ask
+  - 早行权是否被错误忽略
+
+sources:
+  primary: 交易所官方期权链与清算数据
+  fallback: 经审计的期权数据供应商
+  level: primary/secondary

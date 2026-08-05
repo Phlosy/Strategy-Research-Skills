@@ -1,0 +1,21 @@
+work_id: WORK-001
+idea_id: IDEA-001
+question: 增加成交量确认是否提升入场信号质量
+work_type: rule_change
+baseline: CANDIDATE-001
+single_change: 入场过滤增加成交量确认
+data_contract:
+  data: OKX BTC-USDT-SWAP 1H
+  range: 2021-2026
+  version: snapshot-2026-08
+  hash: abc123
+evaluation: 逐折差值与置信区间
+success_condition: 相对基线改善 >= 5% 且 4/5 折复现
+parameter_budget: 2 个成交量阈值
+prohibited:
+  - 看到结果后修改参数
+  - 同时引入多个独立规则
+  - 无记录地改变数据范围
+  - 无记录地改变费用模型
+  - 将信号收益写成策略组合收益
+user_confirmed_at: 2026-08-05T12:00:00Z

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Strategy Research"
+  short_description: "多 Idea 可交互可闭环的策略研究：Discussion 控制 Research/Work/Freeze 原子动作"
+  default_prompt: "使用 $strategy-research 管理策略研究想法：新建、调研、实现、冻结、切换或查看历史。"

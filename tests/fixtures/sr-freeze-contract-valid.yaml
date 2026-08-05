@@ -1,0 +1,22 @@
+freeze_id: FREEZE-001
+idea_id: IDEA-001
+candidate_id: CANDIDATE-001
+candidate_hash: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+no_retuning: true
+independent_data:
+  data: 2026 上半年独立行情快照
+  hash: 60303ae22b998861bce3b28f33eec1be758a213c86c93c076dbe9f558c11c752
+thresholds:
+  最大回撤: -20%
+random_seed: 42
+stress_matrix:
+  - 费用增加 50%
+  - 滑点放大 2 倍
+  - 延迟一根 K 线
+  - 参数扰动
+  - 删除最佳五笔交易
+  - 改变开始日期
+  - 分年度验证
+  - 分标的验证
+  - 蒙特卡洛
+user_confirmed_at: 2026-08-05T13:00:00Z

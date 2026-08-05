@@ -1,0 +1,18 @@
+{
+  "artifact_type": "statistical-design-contract",
+  "role_id": "statistical_methodologist",
+  "hypotheses": "H0: 无条件分布",
+  "sample_split": "walk-forward",
+  "walk_forward": "train/validation/locked",
+  "purge": "168",
+  "embargo": "24",
+  "power": "0.8",
+  "multiple_comparison": "FDR",
+  "parameter_budget": "8",
+  "metrics": "CRPS",
+  "return_layers": "signal/trade/portfolio",
+  "signoff": {"status": "pass", "domain": "statistical_validity"},
+  "veto": {"active": false},
+  "evidence_ids": ["EV-001", "EV-002"],
+  "summary": "结论：需要先做最小对照再判断；在获得预注册最小对照结果之前，不建议任何角色将当前假设视为已确认的有效边际。"
+}

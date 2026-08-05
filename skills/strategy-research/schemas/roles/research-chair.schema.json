@@ -1,0 +1,1 @@
+{"role_id":"research_chair","artifact_type":"decision-map","signoff_allowed":false,"required_fields":["decision_question","role_assignments","confirmed_facts","disputed_judgments","active_vetoes","action_options","user_question"]}

@@ -1,0 +1,43 @@
+market_id: common
+name: 公共金融市场知识包
+
+data_contract:
+  required_fields:
+    - open
+    - high
+    - low
+    - close
+    - volume
+  timestamp_semantics: 明确时间戳含义（K 线开始/结束、撮合时间、行情推送时间）
+  timezone: 统一 UTC，记录本地时区偏移
+  point_in_time: 每个字段必须声明"交易者当时可知时间"
+  snapshot: 每次获取保存来源、请求参数、时间与哈希
+  raw_separate_normalized: 原始数据与标准化数据分开存储
+
+execution_rules:
+  - 报价与成交价假设必须明确
+  - 费用、滑点、延迟必须进入成本模型
+  - 禁止默认按中间价全部成交
+
+risk_rules:
+  - 记录跳空与流动性缺失风险
+  - 压力测试必须覆盖极端行情
+
+research_checklist:
+  - 确认数据点时可见
+  - 确认无未来函数与标签泄漏
+  - 确认哈希与版本可追溯
+
+sources:
+  primary: 交易所官方文档与官方数据接口
+  fallback: 经审计的第三方数据集
+  level: 声明来源等级（primary/secondary）
+
+required_scripts:
+  - data.discover
+  - data.fetch_metadata
+  - data.fetch_raw
+  - data.normalize
+  - data.snapshot
+  - data.validate
+  - data.point_in_time_check

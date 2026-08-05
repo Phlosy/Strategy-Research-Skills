@@ -1,0 +1,74 @@
+idea_id: IDEA-XXX
+title: 策略想法标题
+summary: 一句话摘要
+
+lifecycle:
+  status: active
+  closure_result: null
+  closure_reason: null
+  closure_proposed_at: null
+  closed_at: null
+  final_user_approval_required: true
+
+maturity: idea
+
+objective: 当前研究目标
+expected_target: 用户期望最终达到的结果
+core_hypothesis: 核心可证伪假设
+
+scope:
+  market: 市场类型
+  assets: []
+  timeframe: 主周期
+  data_range: 数据范围
+
+success_conditions:
+  - 成功必须满足的条件
+
+mandatory_questions:
+  - question_id: QUESTION-001
+    question: 必须回答的关键问题
+    priority: high
+    status: open
+    resolved_by: null
+
+stop_rules:
+  max_research_actions: 0
+  max_work_actions: 0
+  max_freeze_attempts: 0
+  same_failure_limit: 0
+  no_progress_limit: 0
+
+interaction:
+  mode: collaborative
+  interrupt_on_user_input: true
+  autonomous_scope: one_atomic_action
+
+current_candidate:
+  candidate_id: null
+  status: null
+
+current_action:
+  type: discuss
+  id: null
+  status: idle
+
+user_proposals: []
+pending_decisions: []
+
+current_conclusion: null
+main_open_question: 当前最重要的未解决问题
+
+recommended_next_action:
+  type: discuss
+  reason: 初始讨论，澄清假设与范围
+  user_confirmation_required: true
+
+counters:
+  research_actions: 0
+  work_actions: 0
+  freeze_attempts: 0
+  consecutive_no_progress: 0
+
+parent_hash: null
+case_hash: null

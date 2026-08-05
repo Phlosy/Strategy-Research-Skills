@@ -1,0 +1,18 @@
+work_id: WORK-002
+idea_id: IDEA-001
+question: 同时调整入场与退出是否可行
+work_type: rule_change
+baseline: CANDIDATE-001
+single_change: 入场过滤与退出规则同时修改
+data_contract:
+  data: OKX BTC-USDT-SWAP 1H
+  range: 2021-2026
+  version: snapshot-2026-08
+  hash: abc123
+evaluation: 逐折差值与置信区间
+success_condition: 相对基线改善 >= 5%
+parameter_budget: 0
+prohibited:
+  - 看到结果后修改参数
+  - 同时引入多个独立规则
+user_confirmed_at: null

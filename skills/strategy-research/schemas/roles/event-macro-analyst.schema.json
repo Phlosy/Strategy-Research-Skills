@@ -1,0 +1,1 @@
+{"role_id":"event_macro_analyst","artifact_type":"event-timeline","signoff_allowed":false,"required_fields":["event_timeline","predictable_events","surprise_events","timestamps","revisions","point_in_time_availability"]}

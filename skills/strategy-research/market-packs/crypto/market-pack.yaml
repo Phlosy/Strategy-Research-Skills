@@ -1,0 +1,36 @@
+market_id: crypto
+name: 数字货币
+instruments: [现货, 永续合约, 交割合约, 期权]
+
+data_contract:
+  venue_fragmentation: 交易所碎片化与跨所价差
+  funding_rate: 资金费率历史与结算时间
+  mark_price: 标记价格与指数价格
+  liquidation: 强平数据窗口与全量性
+  insurance_fund: 保险基金
+  trading_hours: 24×7 交易
+  venue_outage: 交易所中断
+  stablecoin_risk: 稳定币风险
+  onchain_pit: 链上数据发布时间
+  token_supply: Token 供应量变化
+
+execution_rules:
+  - 资金费率与结算时段效应
+  - 标记价格与强平螺旋风险
+  - 交易所中断时无法成交
+
+risk_rules:
+  - 强平螺旋与插针风险
+  - 交易所信用与稳定币风险
+  - 跨所套利的结算风险
+
+research_checklist:
+  - 历史 OI/资金费率可得性是否如实披露
+  - 强平数据是否代表全量
+  - 24×7 时段与时区口径
+  - 交易所幸存者偏差
+
+sources:
+  primary: 交易所官方 API 与链上浏览器
+  fallback: 经审计的聚合数据服务
+  level: primary/secondary

@@ -1,0 +1,359 @@
+{
+  "schema_version": 2,
+  "roles": {
+    "research_chair": {
+      "role_id": "research_chair",
+      "display_name": "Alex",
+      "position": "研究主持人（Research Chair）",
+      "source_scope": "不独立新增事实主张；只汇总各角色产物、Evidence ID 与否决，引用前核对账本",
+      "required_concepts": {
+        "决策问题": ["决策问题", "唯一"],
+        "分歧保留": ["分歧", "否决"],
+        "用户问题": ["用户", "决策"]
+      },
+      "publisher_hints": [],
+      "view": {
+        "evidence_kinds": ["fact", "data"],
+        "statuses": ["verified-primary", "corroborated", "single-source", "disputed", "unverified"],
+        "claim_keywords": [],
+        "see_returns": true,
+        "see_raw_data": false
+      },
+      "allowed_tools": ["evidence.read", "role.packet.read", "market_pack.read"],
+      "denied_tools": ["data.fetch", "data.normalize", "backtest.run", "strategy.promote", "freeze.approve", "user_decision", "data.discover"],
+      "allowed_paths": ["{idea_dir}/case.yaml", "{idea_dir}/evidence-ledger.jsonl", "{idea_dir}/artifacts/", "{idea_dir}/roles/"],
+      "denied_paths": ["{idea_dir}/data/raw/", "{idea_dir}/work/", "{idea_dir}/freeze/"],
+      "allowed_evidence_types": ["fact", "data"],
+      "required_artifact": "decision-map",
+      "artifact_schema": "schemas/roles/research-chair.schema.json",
+      "signoff_domain": null,
+      "veto_power": false,
+      "veto_rules": []
+    },
+    "mechanism_analyst": {
+      "role_id": "mechanism_analyst",
+      "display_name": "Sophia",
+      "position": "机制与收益来源分析师",
+      "source_scope": "策略与量化文献、历史案例、交易所官方规则、行情/数据文档；禁止只用单一时间段行情支撑机制",
+      "required_concepts": {
+        "机制链": ["机制", "前提", "传导"],
+        "可证伪预测": ["可证伪", "预测", "应看到"],
+        "替代机制": ["替代机制", "替代解释"]
+      },
+      "publisher_hints": ["文献", "案例", "官方", "数据"],
+      "view": {
+        "evidence_kinds": ["fact"],
+        "statuses": ["verified-primary", "corroborated", "single-source"],
+        "claim_keywords": ["机制", "制度", "信息", "价格", "流动性"],
+        "see_returns": false,
+        "see_raw_data": false
+      },
+      "allowed_tools": ["evidence.read", "evidence.append", "market_pack.read"],
+      "denied_tools": ["data.fetch", "data.normalize", "backtest.run", "strategy.promote", "freeze.approve", "user_decision"],
+      "allowed_paths": ["{idea_dir}/case.yaml", "{idea_dir}/evidence-ledger.jsonl", "{idea_dir}/artifacts/", "{idea_dir}/roles/"],
+      "denied_paths": ["{idea_dir}/data/", "{idea_dir}/work/", "{idea_dir}/freeze/"],
+      "allowed_evidence_types": ["fact", "secondary", "primary"],
+      "required_artifact": "mechanism-map",
+      "artifact_schema": "schemas/roles/mechanism-analyst.schema.json",
+      "signoff_domain": "mechanism",
+      "veto_power": false,
+      "veto_rules": []
+    },
+    "falsification_lead": {
+      "role_id": "falsification_lead",
+      "display_name": "Marcus",
+      "position": "证伪与基线负责人",
+      "source_scope": "基线表现数据、历史失效期数据、学术文献负结果、独立第三方分析",
+      "required_concepts": {
+        "基线阶梯": ["基线", "无条件", "随机", "置换"],
+        "替代解释": ["替代解释", "伪相关", "数据窥探"],
+        "负对照": ["负对照", "消融"]
+      },
+      "publisher_hints": ["基线", "文献", "第三方", "数据"],
+      "view": {
+        "evidence_kinds": ["fact", "data"],
+        "statuses": ["verified-primary", "corroborated", "single-source", "disputed"],
+        "claim_keywords": ["基线", "对照", "失效", "过拟合", "反例"],
+        "see_returns": true,
+        "see_raw_data": false
+      },
+      "allowed_tools": ["evidence.read", "evidence.append", "market_pack.read", "experiment.design.read"],
+      "denied_tools": ["data.fetch", "data.normalize", "strategy.promote", "freeze.approve", "user_decision"],
+      "allowed_paths": ["{idea_dir}/case.yaml", "{idea_dir}/evidence-ledger.jsonl", "{idea_dir}/artifacts/", "{idea_dir}/roles/", "{idea_dir}/work/"],
+      "denied_paths": ["{idea_dir}/data/raw/", "{idea_dir}/freeze/"],
+      "allowed_evidence_types": ["fact", "data"],
+      "required_artifact": "falsification-matrix",
+      "artifact_schema": "schemas/roles/falsification-lead.schema.json",
+      "signoff_domain": "falsification",
+      "veto_power": false,
+      "veto_rules": [],
+      "challenge_gate": "challenge-unresolved"
+    },
+    "data_steward": {
+      "role_id": "data_steward",
+      "display_name": "Iris",
+      "position": "数据管理负责人（Data Steward）",
+      "source_scope": "交易所官方 API 文档、官方数据下载与口径说明、数据集文档、数据血缘与修订文档",
+      "required_concepts": {
+        "点时可见性": ["点时", "当时可见", "时间戳"],
+        "数据血缘": ["血缘", "来源", "修订"],
+        "快照哈希": ["快照", "哈希", "版本"]
+      },
+      "require_evidence_kind": "data",
+      "publisher_hints": ["API", "文档", "数据", "口径", "数据集"],
+      "view": {
+        "evidence_kinds": ["data"],
+        "statuses": ["verified-primary", "corroborated", "single-source", "unverified"],
+        "claim_keywords": ["数据", "字段", "时间戳", "快照", "样本", "幸存者", "复权", "换月"],
+        "see_returns": false,
+        "see_raw_data": true
+      },
+      "allowed_tools": ["data.discover", "data.fetch_metadata", "data.fetch_raw", "data.normalize", "data.validate", "data.snapshot", "data.point_in_time_check", "evidence.append", "evidence.read"],
+      "denied_tools": ["backtest.run", "strategy.promote", "freeze.approve", "user_decision"],
+      "allowed_paths": ["{idea_dir}/case.yaml", "{idea_dir}/evidence-ledger.jsonl", "{idea_dir}/data/", "{idea_dir}/roles/", "{idea_dir}/artifacts/"],
+      "denied_paths": ["{idea_dir}/work/", "{idea_dir}/freeze/"],
+      "allowed_evidence_types": ["data", "metadata", "official_documentation"],
+      "required_artifact": "data-contract",
+      "artifact_schema": "schemas/roles/data-steward.schema.json",
+      "signoff_domain": "data_integrity",
+      "veto_power": true,
+      "veto_rules": [
+        {"rule_id": "DATA-LOOKAHEAD-001", "description": "明确未来函数或标签泄漏", "integrity": true},
+        {"rule_id": "DATA-PIT-002", "description": "无法恢复点时数据", "integrity": true},
+        {"rule_id": "DATA-SURVIVOR-003", "description": "严重幸存者偏差且无法修复", "integrity": true},
+        {"rule_id": "DATA-CALENDAR-004", "description": "时间戳或市场日历错误", "integrity": true},
+        {"rule_id": "DATA-HASH-005", "description": "数据哈希或版本无法确定", "integrity": true},
+        {"rule_id": "DATA-PACK-006", "description": "Market Pack 强制字段缺失", "integrity": false}
+      ]
+    },
+    "statistical_methodologist": {
+      "role_id": "statistical_methodologist",
+      "display_name": "Quinn",
+      "position": "统计方法负责人",
+      "source_scope": "统计方法论文、预注册规范、Walk-forward/purge/embargo 方法文档",
+      "required_concepts": {
+        "假设与检验": ["原假设", "备择", "功效"],
+        "多重比较": ["FDR", "多重比较", "参数预算"],
+        "收益层级": ["收益层级", "信号远期收益", "组合收益"]
+      },
+      "publisher_hints": ["统计", "论文", "预注册", "方法"],
+      "view": {
+        "evidence_kinds": ["data", "fact"],
+        "statuses": ["verified-primary", "corroborated", "single-source"],
+        "claim_keywords": ["样本", "功效", "检验", "校准", "置信区间", "purge", "embargo"],
+        "see_returns": true,
+        "see_raw_data": false
+      },
+      "allowed_tools": ["evidence.read", "evidence.append", "market_pack.read", "experiment.design.read", "experiment.result.read"],
+      "denied_tools": ["data.fetch", "data.normalize", "data.snapshot", "backtest.run", "strategy.promote", "freeze.approve", "user_decision"],
+      "allowed_paths": ["{idea_dir}/case.yaml", "{idea_dir}/evidence-ledger.jsonl", "{idea_dir}/artifacts/", "{idea_dir}/roles/", "{idea_dir}/work/", "{idea_dir}/candidates/"],
+      "denied_paths": ["{idea_dir}/data/raw/", "{idea_dir}/freeze/"],
+      "allowed_evidence_types": ["data", "fact", "official_documentation"],
+      "required_artifact": "statistical-design-contract",
+      "artifact_schema": "schemas/roles/statistical-methodologist.schema.json",
+      "signoff_domain": "statistical_validity",
+      "veto_power": true,
+      "veto_rules": [
+        {"rule_id": "STAT-FOLD-001", "description": "样本内/样本外边界失效", "integrity": true},
+        {"rule_id": "STAT-PREREG-002", "description": "预注册被结果后修改", "integrity": true},
+        {"rule_id": "STAT-BUDGET-003", "description": "参数搜索范围无法追溯", "integrity": true},
+        {"rule_id": "STAT-MULTICOMP-004", "description": "多重比较未处理", "integrity": true},
+        {"rule_id": "STAT-POWER-005", "description": "样本量不足却给出强结论", "integrity": false},
+        {"rule_id": "STAT-METRIC-006", "description": "评价指标与研究问题不匹配", "integrity": false},
+        {"rule_id": "STAT-RETURNLAYER-007", "description": "信号远期收益冒充策略组合收益", "integrity": true}
+      ]
+    },
+    "regime_analyst": {
+      "role_id": "regime_analyst",
+      "display_name": "Maya",
+      "position": "市场状态与非平稳性分析师",
+      "source_scope": "官方行情数据（OHLCV、波动率）、市场数据文档、状态切换与非平稳性研究",
+      "required_concepts": {
+        "状态定义": ["状态", "定义", "阈值"],
+        "点时可用": ["点时", "前视", "当时可见"],
+        "覆盖矩阵": ["覆盖", "样本", "非平稳"]
+      },
+      "publisher_hints": ["行情", "数据", "文档"],
+      "view": {
+        "evidence_kinds": ["data", "fact"],
+        "statuses": ["verified-primary", "corroborated", "single-source"],
+        "claim_keywords": ["状态", "趋势", "震荡", "波动率", "结构突变", "非平稳"],
+        "see_returns": true,
+        "see_raw_data": false
+      },
+      "allowed_tools": ["evidence.read", "evidence.append", "market_pack.read", "experiment.result.read"],
+      "denied_tools": ["data.fetch", "data.normalize", "backtest.run", "strategy.promote", "freeze.approve", "user_decision"],
+      "allowed_paths": ["{idea_dir}/case.yaml", "{idea_dir}/evidence-ledger.jsonl", "{idea_dir}/artifacts/", "{idea_dir}/roles/", "{idea_dir}/work/"],
+      "denied_paths": ["{idea_dir}/data/raw/", "{idea_dir}/freeze/"],
+      "allowed_evidence_types": ["data", "fact"],
+      "required_artifact": "regime-definition-table",
+      "artifact_schema": "schemas/roles/regime-analyst.schema.json",
+      "signoff_domain": "regime",
+      "veto_power": true,
+      "veto_rules": [
+        {"rule_id": "REGIME-LOOKAHEAD-001", "description": "使用未来信息定义状态", "integrity": true}
+      ]
+    },
+    "execution_analyst": {
+      "role_id": "execution_analyst",
+      "display_name": "Ethan",
+      "position": "执行与市场微观结构分析师",
+      "source_scope": "交易所手续费与产品规则页、API 撮合/限速文档、深度与流动性数据、订单类型与撮合规则",
+      "required_concepts": {
+        "可成交翻译": ["成交", "订单", "信号时间", "执行"],
+        "成本模型": ["费用", "滑点", "延迟", "冲击", "容量"],
+        "制度约束": ["保证金", "强平", "借券", "停牌", "时段"]
+      },
+      "publisher_hints": ["规则", "费用", "API", "深度", "流动性"],
+      "view": {
+        "evidence_kinds": ["fact", "data"],
+        "statuses": ["verified-primary", "corroborated", "single-source"],
+        "claim_keywords": ["手续费", "滑点", "深度", "容量", "订单", "保证金", "强平", "借券"],
+        "see_returns": false,
+        "see_raw_data": false
+      },
+      "allowed_tools": ["evidence.read", "evidence.append", "market_pack.read", "market_data.read", "execution.read"],
+      "denied_tools": ["data.fetch", "data.normalize", "backtest.run", "strategy.promote", "freeze.approve", "user_decision"],
+      "allowed_paths": ["{idea_dir}/case.yaml", "{idea_dir}/evidence-ledger.jsonl", "{idea_dir}/artifacts/", "{idea_dir}/roles/", "{idea_dir}/work/"],
+      "denied_paths": ["{idea_dir}/data/raw/", "{idea_dir}/freeze/"],
+      "allowed_evidence_types": ["fact", "data", "official_documentation"],
+      "required_artifact": "execution-translation",
+      "artifact_schema": "schemas/roles/execution-analyst.schema.json",
+      "signoff_domain": "execution",
+      "veto_power": true,
+      "veto_rules": [
+        {"rule_id": "EXEC-PRICE-001", "description": "使用不可成交价格", "integrity": false},
+        {"rule_id": "EXEC-COST-002", "description": "完全忽略核心费用", "integrity": false},
+        {"rule_id": "EXEC-LATENCY-003", "description": "执行延迟假设不可能", "integrity": false},
+        {"rule_id": "EXEC-CAPACITY-004", "description": "标的流动性无法承载设定规模", "integrity": false},
+        {"rule_id": "EXEC-CONSTRAINT-005", "description": "缺少必要借券/保证金/期权流动性", "integrity": false},
+        {"rule_id": "EXEC-PACK-006", "description": "Market Pack 强制执行规则未处理", "integrity": false}
+      ]
+    },
+    "risk_analyst": {
+      "role_id": "risk_analyst",
+      "display_name": "Riley",
+      "position": "风险与稳健性分析师",
+      "source_scope": "风险与清算研究、强平/清算数据、历史极端行情记录、压力与蒙特卡洛方法",
+      "required_concepts": {
+        "尾部分层": ["尾部", "分位", "插针", "回撤"],
+        "集中度": ["集中度", "最佳", "剔除"],
+        "生存与压力": ["生存", "蒙特卡洛", "压力"]
+      },
+      "publisher_hints": ["清算", "风险", "强平", "风控", "极端"],
+      "view": {
+        "evidence_kinds": ["data", "fact"],
+        "statuses": ["verified-primary", "corroborated", "single-source"],
+        "claim_keywords": ["尾部", "回撤", "连亏", "集中度", "杠杆", "跳空"],
+        "see_returns": true,
+        "see_raw_data": false
+      },
+      "allowed_tools": ["evidence.read", "evidence.append", "market_pack.read", "experiment.result.read", "risk.read"],
+      "denied_tools": ["data.fetch", "data.normalize", "backtest.run", "strategy.promote", "freeze.approve", "user_decision"],
+      "allowed_paths": ["{idea_dir}/case.yaml", "{idea_dir}/evidence-ledger.jsonl", "{idea_dir}/artifacts/", "{idea_dir}/roles/", "{idea_dir}/work/", "{idea_dir}/candidates/"],
+      "denied_paths": ["{idea_dir}/data/raw/", "{idea_dir}/freeze/"],
+      "allowed_evidence_types": ["data", "fact"],
+      "required_artifact": "risk-decomposition",
+      "artifact_schema": "schemas/roles/risk-analyst.schema.json",
+      "signoff_domain": "risk",
+      "veto_power": true,
+      "veto_rules": [
+        {"rule_id": "RISK-CONTRACT-001", "description": "违反用户预先确认的风险契约", "integrity": false}
+      ]
+    },
+    "reproducibility_auditor": {
+      "role_id": "reproducibility_auditor",
+      "display_name": "Owen",
+      "position": "复现与工程审计师",
+      "source_scope": "代码、配置、环境、哈希、测试与运行日志；复现与冻结不可变性规则",
+      "required_concepts": {
+        "代码映射": ["代码", "策略定义", "映射"],
+        "哈希链": ["哈希", "配置", "种子"],
+        "不可变性": ["不可变", "Champion", "复现", "retuning"]
+      },
+      "publisher_hints": ["代码", "哈希", "测试", "日志"],
+      "view": {
+        "evidence_kinds": ["fact", "data"],
+        "statuses": ["verified-primary", "corroborated", "single-source", "disputed", "unverified"],
+        "claim_keywords": ["代码", "哈希", "配置", "种子", "测试", "复现", "日志"],
+        "see_returns": false,
+        "see_raw_data": false
+      },
+      "allowed_tools": ["evidence.read", "evidence.append", "market_pack.read", "repo.read", "test.run", "hash.compute"],
+      "denied_tools": ["data.fetch", "data.normalize", "backtest.run", "strategy.promote", "freeze.approve", "user_decision"],
+      "allowed_paths": ["{idea_dir}/case.yaml", "{idea_dir}/evidence-ledger.jsonl", "{idea_dir}/artifacts/", "{idea_dir}/roles/", "{idea_dir}/work/", "{idea_dir}/candidates/", "{idea_dir}/freeze/"],
+      "denied_paths": ["{idea_dir}/data/raw/"],
+      "allowed_evidence_types": ["fact", "data"],
+      "required_artifact": "reproduction-manifest",
+      "artifact_schema": "schemas/roles/reproducibility-auditor.schema.json",
+      "signoff_domain": "reproducibility",
+      "veto_power": true,
+      "veto_rules": [
+        {"rule_id": "REPRO-MAPPING-001", "description": "策略定义与代码不一致", "integrity": true},
+        {"rule_id": "REPRO-RESULT-002", "description": "无法复现关键结果", "integrity": true},
+        {"rule_id": "REPRO-HASH-003", "description": "代码、数据或配置哈希缺失", "integrity": true},
+        {"rule_id": "REPRO-CHAMPION-004", "description": "Champion 被原地修改", "integrity": true},
+        {"rule_id": "REPRO-RETUNING-005", "description": "Freeze 期间发生 retuning", "integrity": true},
+        {"rule_id": "REPRO-TEST-006", "description": "测试失败但结果被继续使用", "integrity": true}
+      ]
+    },
+    "event_macro_analyst": {
+      "role_id": "event_macro_analyst",
+      "display_name": "Nora",
+      "position": "事件与宏观情报分析师",
+      "source_scope": "官方经济日历、交易所公告与新闻稿、新闻 API 文档（时间戳与修订）、事件归档",
+      "required_concepts": {
+        "事件时间线": ["时间戳", "修订", "发布"],
+        "可预测与突发": ["可预测", "突发", "降级"],
+        "点时可用": ["点时", "幸存者", "窗口"]
+      },
+      "publisher_hints": ["公告", "新闻", "日历", "事件", "经济"],
+      "view": {
+        "evidence_kinds": ["fact"],
+        "statuses": ["verified-primary", "corroborated", "single-source"],
+        "claim_keywords": ["事件", "新闻", "公告", "日历", "政策"],
+        "see_returns": false,
+        "see_raw_data": false
+      },
+      "allowed_tools": ["evidence.read", "evidence.append", "market_pack.read", "event.read"],
+      "denied_tools": ["data.fetch", "data.normalize", "backtest.run", "strategy.promote", "freeze.approve", "user_decision"],
+      "allowed_paths": ["{idea_dir}/case.yaml", "{idea_dir}/evidence-ledger.jsonl", "{idea_dir}/artifacts/", "{idea_dir}/roles/"],
+      "denied_paths": ["{idea_dir}/data/raw/", "{idea_dir}/work/", "{idea_dir}/freeze/"],
+      "allowed_evidence_types": ["fact", "official_documentation"],
+      "required_artifact": "event-timeline",
+      "artifact_schema": "schemas/roles/event-macro-analyst.schema.json",
+      "signoff_domain": "event",
+      "veto_power": false,
+      "veto_rules": []
+    },
+    "fundamental_analyst": {
+      "role_id": "fundamental_analyst",
+      "display_name": "Felix",
+      "position": "基本面与估值分析师",
+      "source_scope": "项目白皮书与官方文档、链上/区块浏览器、财报与披露、审计报告、债券信用资料",
+      "required_concepts": {
+        "发布时点": ["发布", "延迟", "披露"],
+        "因果链": ["机制", "因果", "传导"],
+        "存量与边际": ["存量", "边际", "估值"]
+      },
+      "publisher_hints": ["白皮书", "链上", "审计", "官方", "财报"],
+      "view": {
+        "evidence_kinds": ["fact"],
+        "statuses": ["verified-primary", "corroborated", "single-source"],
+        "claim_keywords": ["基本面", "估值", "财报", "信用", "链上"],
+        "see_returns": false,
+        "see_raw_data": false
+      },
+      "allowed_tools": ["evidence.read", "evidence.append", "market_pack.read", "fundamental.read"],
+      "denied_tools": ["data.fetch", "data.normalize", "backtest.run", "strategy.promote", "freeze.approve", "user_decision"],
+      "allowed_paths": ["{idea_dir}/case.yaml", "{idea_dir}/evidence-ledger.jsonl", "{idea_dir}/artifacts/", "{idea_dir}/roles/"],
+      "denied_paths": ["{idea_dir}/data/raw/", "{idea_dir}/work/", "{idea_dir}/freeze/"],
+      "allowed_evidence_types": ["fact", "official_documentation"],
+      "required_artifact": "fundamental-causal-chain",
+      "artifact_schema": "schemas/roles/fundamental-analyst.schema.json",
+      "signoff_domain": "fundamental",
+      "veto_power": false,
+      "veto_rules": []
+    }
+  }
+}

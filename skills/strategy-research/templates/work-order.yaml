@@ -1,0 +1,40 @@
+work_id: WORK-XXX
+idea_id: IDEA-XXX
+
+question: 本次工作需要回答的唯一主要问题
+work_type: prototype
+baseline: 当前基线或 Candidate ID
+single_change: 本次唯一允许发生的概念变化
+
+data_contract:
+  data: 使用的数据
+  range: 范围
+  version: 版本
+  hash: 哈希
+
+evaluation:
+  评价指标和必须输出的分析
+
+success_condition: 本次问题的预注册判断标准
+parameter_budget: 允许搜索或扰动的范围
+
+prohibited:
+  - 看到结果后修改参数
+  - 同时引入多个独立规则
+  - 无记录地改变数据范围
+  - 无记录地改变费用模型
+  - 将信号收益写成策略组合收益
+
+role_assignment:
+  owner: 主责角色 role_id
+  challenger: falsification_lead
+  verifier: 按能力矩阵选择
+  signatories: []
+market_pack: crypto
+required_signoffs: []
+required_artifacts:
+  - owner-专属产物
+  - challenger-专属产物
+  - verifier-专属产物
+
+user_confirmed_at: null

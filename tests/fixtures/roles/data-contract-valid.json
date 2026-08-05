@@ -1,0 +1,16 @@
+{
+  "artifact_type": "data-contract",
+  "role_id": "data_steward",
+  "data_contract": "OKX BTC-USDT-SWAP 1H 快照",
+  "data_audit": "时间戳 UTC，点时可见",
+  "point_in_time_fields": ["open", "high", "low", "close", "volume"],
+  "raw_sources": ["OKX 官方 API"],
+  "retrieval_times": ["2026-08-05T00:00:00Z"],
+  "revision_policy": "不回填",
+  "snapshot_hash": "abc123",
+  "usable_fields": ["ohlcv"],
+  "unusable_fields": ["历史 OI"],
+  "quality_grade": "B",
+  "signoff": {"status": "conditional_pass", "domain": "data_integrity", "reason": "历史 OI 缺口"},
+  "veto": {"active": false}
+}

@@ -7,10 +7,11 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 
-SKILLS = ("sr-create", "sr-research", "sr-experiment", "sr-freeze")
+SKILLS = ("sr-create", "sr-research", "sr-experiment", "sr-freeze", "strategy-research")
 
 
 def run(command, cwd):
@@ -60,6 +61,50 @@ def main():
             "tests/fixtures/handoff-parent.md",
             "tests/fixtures/handoff-child-ok.md",
         ],
+        [
+            sys.executable,
+            "shared/scripts/validate_role_opinions.py",
+            "tests/fixtures/role-discussion-valid.md",
+            "tests/fixtures/role-ledger.jsonl",
+        ],
+        [
+            sys.executable,
+            "shared/scripts/validate_pivot_proposal.py",
+            "tests/fixtures/pivot-proposal-valid.md",
+            "tests/fixtures/pivot-case.md",
+            "tests/fixtures/role-ledger.jsonl",
+        ],
+        [
+            sys.executable,
+            "shared/scripts/validate_pivot_proposal.py",
+            "tests/fixtures/pivot-proposal-same-family.md",
+            "tests/fixtures/pivot-case.md",
+            "tests/fixtures/role-ledger.jsonl",
+        ],
+        [
+            sys.executable,
+            "skills/strategy-research/scripts/validate_work_order.py",
+            "tests/fixtures/sr-work-order-valid.yaml",
+        ],
+        [
+            sys.executable,
+            "skills/strategy-research/scripts/validate_freeze_contract.py",
+            "tests/fixtures/sr-freeze-contract-valid.yaml",
+        ],
+        [
+            sys.executable,
+            "skills/strategy-research/scripts/validate_gate.py",
+            "work",
+            "tests/fixtures/sr-work-order-valid.yaml",
+        ],
+        [
+            sys.executable,
+            "skills/strategy-research/scripts/validate_role_artifacts.py",
+            "tests/fixtures/roles/mechanism-map-valid.json",
+            "--role",
+            "mechanism_analyst",
+        ],
+        [sys.executable, "skills/strategy-research/scripts/load_market_pack.py", "--market", "crypto"],
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
     ]
     npm = shutil.which("npm")
@@ -70,6 +115,25 @@ def main():
     for command in commands:
         if run(command, root):
             return 1
+    with tempfile.TemporaryDirectory() as tmp:
+        prepare = [
+            sys.executable,
+            "shared/scripts/prepare_role_input.py",
+            "--case",
+            "tests/fixtures/handoff-parent.md",
+            "--ledger",
+            "tests/fixtures/role-ledger.jsonl",
+            "--out",
+            tmp,
+            "--roles",
+            "Quinn,Nora",
+        ]
+        if run(prepare, root):
+            return 1
+        for name in ("Quinn", "Nora"):
+            if not (Path(tmp) / name / "input.md").is_file():
+                print(f"ERROR: missing role input pack for {name}", file=sys.stderr)
+                return 1
     negative = [
         [
             sys.executable,
@@ -88,6 +152,57 @@ def main():
             "shared/scripts/validate_handoff.py",
             "tests/fixtures/handoff-parent.md",
             "tests/fixtures/handoff-child-missing.md",
+        ],
+        [
+            sys.executable,
+            "shared/scripts/validate_role_opinions.py",
+            "tests/fixtures/role-discussion-invalid.md",
+            "tests/fixtures/role-ledger.jsonl",
+        ],
+        [
+            sys.executable,
+            "shared/scripts/validate_pivot_proposal.py",
+            "tests/fixtures/pivot-proposal-no-evidence.md",
+            "tests/fixtures/pivot-case.md",
+            "tests/fixtures/role-ledger.jsonl",
+        ],
+        [
+            sys.executable,
+            "shared/scripts/validate_pivot_proposal.py",
+            "tests/fixtures/pivot-proposal-deadend.md",
+            "tests/fixtures/pivot-case-deadend.md",
+            "tests/fixtures/role-ledger.jsonl",
+        ],
+        [
+            sys.executable,
+            "skills/strategy-research/scripts/validate_work_order.py",
+            "tests/fixtures/sr-work-order-multi-change.yaml",
+        ],
+        [
+            sys.executable,
+            "skills/strategy-research/scripts/validate_freeze_contract.py",
+            "tests/fixtures/sr-freeze-contract-invalid.yaml",
+        ],
+        [
+            sys.executable,
+            "skills/strategy-research/scripts/validate_gate.py",
+            "research",
+            "tests/fixtures/sr-research-task-unconfirmed.yaml",
+        ],
+        [
+            sys.executable,
+            "skills/strategy-research/scripts/validate_role_artifacts.py",
+            "tests/fixtures/roles/mechanism-map-generic.json",
+            "--role",
+            "mechanism_analyst",
+        ],
+        [
+            sys.executable,
+            "skills/strategy-research/scripts/data/discover.py",
+            "--provider",
+            "nonexistent",
+            "--market",
+            "crypto",
         ],
     ]
     for command in negative:

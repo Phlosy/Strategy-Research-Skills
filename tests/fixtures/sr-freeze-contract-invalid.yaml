@@ -1,0 +1,13 @@
+freeze_id: FREEZE-002
+idea_id: IDEA-001
+candidate_id: CANDIDATE-002
+candidate_hash: REPLACE_ME
+no_retuning: false
+independent_data:
+  data: null
+  hash: REPLACE_ME
+thresholds: {}
+random_seed: null
+stress_matrix:
+  - 只做一次回测
+user_confirmed_at: null

@@ -1,0 +1,18 @@
+research_id: RESEARCH-001
+idea_id: IDEA-001
+question: 波动率聚类是否在加密市场成立
+purpose: 决定是否继续条件波动率方向
+scope: BTC 1H，2019-2026，学术文献与行情数据
+required_outputs:
+  - 支持证据
+  - 反对证据
+  - 适用条件
+  - 来源状态
+  - 已知局限
+  - 对下一步研究动作的影响
+prohibited:
+  - 直接修改策略规则
+  - 直接修改参数
+  - 直接宣布策略有效
+  - 未实际访问来源却编造引用
+user_confirmed_at: null

@@ -1,0 +1,13 @@
+{
+  "artifact_type": "falsification-matrix",
+  "role_id": "falsification_lead",
+  "baseline_ladder": "无条件持有 -> 随机基线 -> 简单动量 -> Champion",
+  "alternative_explanations": "波动率聚集",
+  "negative_controls": ["时间置换"],
+  "failure_conditions": ["CRPS 无改善"],
+  "minimal_verification": "最小对照",
+  "evidence_needed": ["EV-001"],
+  "update_rule": "失败则撤回",
+  "evidence_ids": ["EV-001", "EV-002"],
+  "summary": "结论：需要先做最小对照再判断；在获得预注册最小对照结果之前，不建议任何角色将当前假设视为已确认的有效边际。"
+}

@@ -1,0 +1,1 @@
+{"role_id":"execution_analyst","artifact_type":"execution-translation","signoff_allowed":true,"required_fields":["order_rules","fees","slippage","latency","depth","capacity","constraints","signoff","veto"]}

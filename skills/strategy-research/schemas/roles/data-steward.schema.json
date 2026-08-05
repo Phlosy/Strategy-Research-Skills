@@ -1,0 +1,1 @@
+{"role_id":"data_steward","artifact_type":"data-contract","signoff_allowed":true,"required_fields":["data_contract","data_audit","point_in_time_fields","raw_sources","retrieval_times","revision_policy","snapshot_hash","usable_fields","unusable_fields","quality_grade","signoff","veto"]}

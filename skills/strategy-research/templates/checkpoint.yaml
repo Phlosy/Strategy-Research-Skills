@@ -1,0 +1,23 @@
+checkpoint:
+  active_idea:
+    id: IDEA-XXX
+    title: 策略想法标题
+  just_completed:
+    type: research
+    id: RESEARCH-XXX
+    status: completed
+  conclusion: 本次动作形成的结论
+  evidence_added: []
+  artifacts_created: []
+  case_changes: []
+  pending_user_proposals: []
+  lifecycle:
+    status: active
+    maturity: idea
+  termination_check:
+    result: continue
+    reason: 仍存在重要、明确、可回答且未超过预算的问题
+  recommended_next_action:
+    type: discuss
+    reason: 返回 Discussion 综合结果
+    user_confirmation_required: true

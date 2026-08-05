@@ -1,0 +1,91 @@
+# 动态选角能力矩阵
+action_types:
+  initial_discussion:
+    required_roles:
+      - research_chair
+      - mechanism_analyst
+      - falsification_lead
+    optional_by_topic:
+      data: data_steward
+      statistics: statistical_methodologist
+      regime: regime_analyst
+      execution: execution_analyst
+      event: event_macro_analyst
+      fundamental: fundamental_analyst
+
+  research:
+    template: owner_challenger_verifier
+    default_challenger: falsification_lead
+
+  work_design:
+    required_roles:
+      - data_steward
+      - statistical_methodologist
+      - reproducibility_auditor
+    optional_by_topic:
+      regime: regime_analyst
+      execution: execution_analyst
+      event: event_macro_analyst
+      fundamental: fundamental_analyst
+
+  work_evaluation:
+    required_roles:
+      - statistical_methodologist
+      - falsification_lead
+      - risk_analyst
+      - execution_analyst
+    optional_by_topic:
+      regime: regime_analyst
+
+  freeze:
+    required_signatories:
+      - data_steward
+      - statistical_methodologist
+      - execution_analyst
+      - risk_analyst
+      - reproducibility_auditor
+      - falsification_lead
+    excluded_from_optimization:
+      - mechanism_analyst
+      - event_macro_analyst
+      - fundamental_analyst
+
+domain_owner:
+  data: data_steward
+  statistics: statistical_methodologist
+  mechanism: mechanism_analyst
+  regime: regime_analyst
+  execution: execution_analyst
+  risk: risk_analyst
+  reproducibility: reproducibility_auditor
+  event: event_macro_analyst
+  fundamental: fundamental_analyst
+
+verifier_by_domain:
+  data: reproducibility_auditor
+  statistics: data_steward
+  mechanism: falsification_lead
+  regime: statistical_methodologist
+  execution: data_steward
+  risk: statistical_methodologist
+  reproducibility: data_steward
+  event: falsification_lead
+  fundamental: falsification_lead
+
+cross_review:
+  - reviewer: falsification_lead
+    reviews: mechanism_analyst
+  - reviewer: data_steward
+    reviews: statistical_methodologist
+  - reviewer: statistical_methodologist
+    reviews: regime_analyst
+  - reviewer: execution_analyst
+    reviews: mechanism_analyst
+  - reviewer: risk_analyst
+    reviews: statistical_methodologist
+  - reviewer: reproducibility_auditor
+    reviews: execution_analyst
+
+selection_defaults:
+  max_roles_per_action: 5
+  owner_challenger_verifier_distinct: true

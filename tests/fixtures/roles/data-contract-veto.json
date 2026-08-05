@@ -1,0 +1,23 @@
+{
+  "artifact_type": "data-contract",
+  "role_id": "data_steward",
+  "data_contract": "ok",
+  "data_audit": "ok",
+  "point_in_time_fields": [],
+  "raw_sources": [],
+  "retrieval_times": [],
+  "revision_policy": "",
+  "snapshot_hash": "",
+  "usable_fields": [],
+  "unusable_fields": [],
+  "quality_grade": "",
+  "signoff": {"status": "fail", "domain": "data_integrity", "reason": "未来函数"},
+  "veto": {
+    "active": true,
+    "domain": "data_integrity",
+    "rule_id": "DATA-LOOKAHEAD-001",
+    "evidence_ids": ["EV-002"],
+    "reason": "标签读取未来数据",
+    "remediation": ""
+  }
+}

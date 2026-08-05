@@ -1,0 +1,35 @@
+market_id: rates-bonds
+name: 利率与债券
+instruments: [国债, 信用债, 利率互换, 回购]
+
+data_contract:
+  clean_dirty_price: 净价与全价
+  accrued_interest: 应计利息
+  yield: 收益率与到期收益率
+  duration_convexity: 久期、凸性与 DV01
+  coupon_maturity: 票息与到期日
+  yield_curve: 收益率曲线口径
+  repo_funding: 回购与融资
+  credit_spread: 信用利差与评级迁移
+  macro_release: 宏观数据发布时间、央行会议与债券拍卖
+
+execution_rules:
+  - 报价习惯与结算规则（T+1/T+2）
+  - 回购融资成本必须建模
+  - 流动性时段与拍卖窗口
+
+risk_rules:
+  - 利率变动与久期风险
+  - 信用利差走阔与评级下调
+  - 融资中断与杠杆成本
+
+research_checklist:
+  - 净价/全价口径是否一致
+  - 应计利息计算是否准确
+  - 曲线构建是否使用点时数据
+  - 宏观数据发布时点是否在信号之后
+
+sources:
+  primary: 官方收益率曲线、央行与交易平台
+  fallback: 经审计的固定收益数据服务
+  level: primary/secondary
