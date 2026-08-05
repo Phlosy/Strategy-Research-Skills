@@ -1,0 +1,4 @@
+# 开发/验证依赖（可选）。核心脚本全部使用标准库。
+# PyYAML 仅供 Skill Creator 的 quick_validate.py 使用；
+# 缺失时 validate_suite.py 会跳过该外部校验并依赖仓库内 frontmatter 测试。
+pyyaml>=6.0

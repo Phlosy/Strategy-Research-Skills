@@ -131,6 +131,10 @@ npx --yes strategy-research-skills install --agent codex --skill strategy-resear
 
 金融品种差异通过 Market Pack 注入（common / equities / futures / options / crypto / rates-bonds / fx），每个 Pack 含数据契约、执行规则、风险规则、研究清单与来源；数据脚本为接口 + stub（无适配器时明确失败，不伪造数据），用户数据始终写入项目目录。
 
+## 可执行闭环
+
+生命周期状态机（`transition_idea.py`）、原子动作（`action_manager.py`）、结束条件（`evaluate_completion.py` + Closure 三脚本）、Candidate/Freeze 强制闸门（`promote_candidate.py` / `begin_freeze.py` / `finalize_freeze.py`）、Proposal 管理（`manage_proposal.py`）、Checkpoint 渲染（`render_checkpoint.py`）、内置工具权限（`sr_tools.py` + `evidence.py`）、Market Pack 机器校验（`validate_market_pack.py`）与 Fixture/Local 数据 Provider 均已实现并由测试覆盖。详见 `docs/executable-loop-deliverables.md`。
+
 ## 验证
 
 ```bash

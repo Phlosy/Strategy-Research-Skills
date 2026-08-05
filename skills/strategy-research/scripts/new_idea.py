@@ -32,6 +32,9 @@ def main(argv=None) -> int:
     parser.add_argument("--summary", default="")
     parser.add_argument("--objective", default="")
     parser.add_argument("--set-active", action="store_true")
+    parser.add_argument("--parent", default=None, help="来源 Idea ID")
+    parser.add_argument("--supersedes", action="store_true", help="记录新 Idea 取代 parent")
+    parser.add_argument("--reopens", action="store_true", help="记录新 Idea 重新开启已关闭 parent")
     args = parser.parse_args(argv)
     root = Path(args.project or Path.cwd()).resolve()
     registry_path = sr_project.registry_path(root)
@@ -83,6 +86,10 @@ def main(argv=None) -> int:
         "idea_id": idea_id,
         "title": args.title,
         "summary": case["summary"],
+        "parent_idea_id": args.parent,
+        "derived_from": args.parent,
+        "supersedes": args.parent if args.supersedes else None,
+        "reopens_as": args.parent if args.reopens else None,
         "created_at": now,
         "updated_at": now,
         "lifecycle_status": "active",

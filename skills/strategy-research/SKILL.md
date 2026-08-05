@@ -21,6 +21,22 @@ description: 统一策略研究 Skill：在一个持续 Discussion 控制层下�
 10. `references/role-interaction-protocol.md`
 11. `references/role-capability-matrix.yaml`
 12. `references/market-pack-protocol.md`
+13. `references/lifecycle-state-machine.yaml`
+
+## 可执行闭环（机器强制）
+
+模型负责理解与协作，脚本负责状态、门禁、哈希、权限、签署与结束条件：
+
+- 生命周期：`scripts/transition_idea.py` 按 `references/lifecycle-state-machine.yaml` 迁移状态；Closed/Superseded 不可回退；所有写入经 `sr_state.assert_writable` 写保护。
+- 原子动作：`scripts/action_manager.py`（plan/confirm/start/complete/invalidate/cancel/supersede/return-to-discussion），同一 Idea 同时只允许一个未结束主要 Action；完成必须返回 Discussion 后才可规划下一个。
+- 结束条件：`scripts/evaluate_completion.py` 自动检查计数上限/无进展/Freeze 通过/签署/否决/必答问题；`propose_closure.py`（Skill 提出）、`confirm_closure.py`（用户确认）、`reject_closure.py`（用户拒绝后回 active）。
+- 强制闸门：`promote_candidate.py`（Case/Work Order/Action/Artifacts/Sign-off/Veto/哈希全过才晋升）、`begin_freeze.py`（Candidate/哈希/确认/签署/无未结束 Action/无 Veto）、`finalize_freeze.py`（Contract 未变、no_retuning、压力项、签署、无 Fail/Veto、Repro 通过、哈希一致才 frozen）。
+- 提案：`manage_proposal.py`（add/list/accept/reject/defer/implement/supersede，implemented 必须关联 Action ID）。
+- Checkpoint：`render_checkpoint.py` 生成 YAML + Markdown，编号选项映射稳定 ID。
+- 内置工具权限：`sr_tools.py` 统一守卫，`evidence.py` 与 `load_market_pack.py --role` 自动执行权限检查并写审计日志；数据工具经 data 子目录中的接口脚本调用 Fixture/Local Provider。
+- Market Pack：`validate_market_pack.py` 校验必需规则、rule_id 唯一性与 Work Order/Sign-off 一致性。
+
+以上为脚本级机器强制；运行环境无法保证模型绕过文件直接编辑，但所有正式状态操作与校验会拒绝非法哈希/状态并记录审计。
 
 ## 每次运行的决策顺序
 
