@@ -26,11 +26,18 @@
 - `insufficient_evidence`：样本、工具、数据或关键测试不足；不得改写成 `no_edge` 或成功。
 - `rejected`：Candidate 或 Freeze 未通过预注册门槛；原 Candidate 仍可作为新 Experiment 的只读父版本，但不能复用失败的 Freeze ID。
 
+## 运行结束要求
+
+- 每个 Skill 每次运行结束必须输出本 Skill 预设的编号下一步选项（见 `handoff-recommendation.md`），并按本次实际结果在对应选项后标注（推荐），不固定为第 1 项；用户可直接回复数字选择。
+- 交接建议必须点名 `$sr-xxx` 并给出输入条件（Strategy Case 路径、父 SHA-256、Evidence Ledger 路径），不能只写“下一步继续研究”。
+
 ## 禁止转换
 
 - `frozen -> candidate: forbidden`：冻结版本的任何改变必须新建 Experiment、Candidate 和 Freeze ID。
 - `rejected -> frozen: forbidden`：失败后不能在同一 Freeze ID 内回调参数或复用已查看的锁定集。
 - 未确认 preregistration 不得写策略代码、运行选择性回测或消费锁定测试集。
+- 未确认 Experiment Preregistration 不得创建或运行 Challenger，不得执行任何结果后实验；预注册范围变化必须更新文档并重新确认。
+- 未通过 `validate_gates.py preregistration` 的预注册视为未确认：不得进入实现、实验或冻结。交接前必须通过 `validate_handoff.py`，否则阻断。
 - 看到结果后产生的新参数、过滤器、退出或组合规则必须登记 Experiment Request。
 
 每次交接必须保留相同 `strategy_id`、上游工件路径、`parent_sha256`、Evidence ID 引用、探索标签和语言偏好。哈希不匹配、父状态未知或引用不存在时停止。

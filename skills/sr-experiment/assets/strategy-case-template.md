@@ -6,6 +6,7 @@ artifact_type: strategy_case
 created_at: YYYY-MM-DDTHH:MM:SSZ
 case_status: idea
 language: zh-CN
+mode: standard | lightweight
 role_execution: sequential-fallback
 exploratory: false
 decision_owner: user

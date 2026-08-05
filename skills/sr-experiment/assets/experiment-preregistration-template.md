@@ -5,6 +5,7 @@ artifact_id: EXPERIMENT-PLAN-YYYYMMDD-001
 artifact_type: experiment_preregistration
 experiment_id: EXP-YYYYMMDD-001
 created_at: YYYY-MM-DDTHH:MM:SSZ
+user_confirmed_at: null
 case_status: challenger
 exploratory: false
 champion_artifact: path/to/candidate-report.md

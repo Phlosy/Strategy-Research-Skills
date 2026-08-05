@@ -42,6 +42,24 @@ def main():
             "shared/scripts/validate_evidence_ledger.py",
             "shared/assets/evidence-ledger-template.jsonl",
         ],
+        [
+            sys.executable,
+            "shared/scripts/validate_gates.py",
+            "preregistration",
+            "tests/fixtures/gate-valid-prereg.md",
+        ],
+        [
+            sys.executable,
+            "shared/scripts/validate_gates.py",
+            "report",
+            "tests/fixtures/gate-valid-report.md",
+        ],
+        [
+            sys.executable,
+            "shared/scripts/validate_handoff.py",
+            "tests/fixtures/handoff-parent.md",
+            "tests/fixtures/handoff-child-ok.md",
+        ],
         [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py"],
     ]
     npm = shutil.which("npm")
@@ -51,6 +69,30 @@ def main():
     commands.append([npm, "test"])
     for command in commands:
         if run(command, root):
+            return 1
+    negative = [
+        [
+            sys.executable,
+            "shared/scripts/validate_gates.py",
+            "preregistration",
+            "tests/fixtures/gate-invalid-prereg.md",
+        ],
+        [
+            sys.executable,
+            "shared/scripts/validate_gates.py",
+            "report",
+            "tests/fixtures/gate-invalid-report.md",
+        ],
+        [
+            sys.executable,
+            "shared/scripts/validate_handoff.py",
+            "tests/fixtures/handoff-parent.md",
+            "tests/fixtures/handoff-child-missing.md",
+        ],
+    ]
+    for command in negative:
+        if run(command, root) == 0:
+            print("ERROR: negative gate fixture unexpectedly passed", file=sys.stderr)
             return 1
     validator = find_quick_validate()
     if validator is None:

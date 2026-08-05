@@ -33,6 +33,22 @@ flowchart LR
 
 `数据与基线 → 原始信号 → 市场状态 → 退出 → 组合资金 → 隔离增量实验 → 冻结压力测试`
 
+## 输出位置
+
+所有阶段生成的文档统一写入当前策略项目根目录下的 `Docs/`，每个 Skill 使用自己的子目录（`Docs/sr-create/`、`Docs/sr-research/`、`Docs/sr-experiment/`、`Docs/sr-freeze/`），文件命名 `<strategy_id>-<artifact_type>.<ext>`，不写入 Skill 安装目录。完整规则见 `shared/references/output-paths.md`。
+
+每个 Skill 运行结束都会输出预设的编号下一步选项（一/二/三/四/五），并根据本次实际结果在对应选项后标注（推荐），用户直接回复数字即可选择；固定选项与推荐规则见 `shared/references/handoff-recommendation.md`。
+
+## 门禁校验
+
+关键门禁有可运行脚本支撑，不依赖模型自觉：
+
+- `validate_gates.py preregistration <文档>`：校验预注册已获用户确认（`user_confirmed_at` 非空）且 Walk-forward 折设计与 purge/embargo/停止门槛已锁定；未通过视为未确认，禁止进入实现或实验。
+- `validate_gates.py report <报告>`：校验锁定折只评价一次（`locked_test_evaluated_once: true`）且报告声明了逐折结果。
+- `validate_handoff.py <父工件> <子工件>`：校验子工件逐项引用了父工件的未解决分歧（`DISSENT-*`）与 Evidence ID，并记录父/基 SHA-256；缺失项阻断交接。
+
+多角色独立性以真隔离为优先：需要独立性时宁可减少角色数也要隔离；无法隔离的回退结果按“内部辩论纪要”定性，不表述为独立专家意见。复杂度低的构想可用轻量模式（2–4 名角色、1–2 轮讨论），在 Case 中记录 `mode`。
+
 ## 研究群组
 
 SR Create 会选择 4–7 位相关角色，逐个展示意见，而不是只输出一段合并结论。
@@ -49,9 +65,11 @@ SR Create 会选择 4–7 位相关角色，逐个展示意见，而不是只输
 | Nora | 新闻与情绪研究员 |
 | Felix | 基本面研究员 |
 
-第一轮角色独立调研，随后只进行一轮针对性质询；Alex 保留共识、分歧和观点变化，推荐主方案但把最终决定交给用户。支持 `@Marcus`、`@Quinn` 等直接点名，也支持 `@Team`。能真正隔离执行时记录 `isolated`，否则明确记录 `sequential-fallback`，不会把顺序模拟包装成完全独立的多智能体结果。
+第一轮角色独立调研，随后进行默认 2–3 轮、最多 5 轮的针对性讨论，每个被质询角色必须回应；关键冲突解决或意见收敛时可提前结束。Alex 保留共识、分歧和观点变化，推荐主方案但把最终决定交给用户。支持 `@Marcus`、`@Quinn` 等直接点名，也支持 `@Team`。能真正隔离执行时记录 `isolated`，否则明确记录 `sequential-fallback`，不会把顺序模拟包装成完全独立的多智能体结果。
 
 每名角色按自己的思考协议与来源类型完成调研（详见 Skill 内的 `role-roster.md`），输出使用统一字段，便于横向比较；隔离执行时按 `group-research-protocol.md` 的隔离执行规范创建逐角色独立任务。
+
+Create 确认后会按实际需求划分调研工作（不要求全员参与）；Research 开始前召开研究启动会，综合讨论确定方案与分工，每个被分配角色先出自己的方案，再进入实现。
 
 ## 来源真实性
 
@@ -147,6 +165,7 @@ npx --yes strategy-research-skills install --target /path/to/agent/skills
 ├── shared/                  # 公共规范源
 ├── scripts/                 # 同步与整套验证
 ├── tests/                   # 契约、交接与前向测试用例
+├── Docs/                    # 生成文档输出根（按 sr-* 分目录）
 └── skills/
     ├── sr-create/
     ├── sr-research/
@@ -165,4 +184,4 @@ npm test
 python scripts/validate_suite.py
 ```
 
-整套验证会检查共享资源漂移、Evidence Ledger 负例、阶段模板、生命周期交接、四个 Skill 的元数据和 Skill Creator 结构。人工行为前向测试见 `tests/forward-test-cases.md`。
+整套验证会检查共享资源漂移、Evidence Ledger 负例、预注册/报告门禁正反例、交接完整性正反例、阶段模板、生命周期交接、四个 Skill 的元数据和 Skill Creator 结构。人工行为前向测试见 `tests/forward-test-cases.md`。

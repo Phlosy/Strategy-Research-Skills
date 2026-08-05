@@ -11,6 +11,8 @@ parent_artifact: path/to/research-preregistration.md
 parent_sha256: REPLACE_ME
 evidence_ledger_sha256: REPLACE_ME
 exploratory: false
+locked_test_evaluated_once: false  # 锁定折只评价一次；实测后置为 true
+fold_results: train,validation,locked  # 报告逐折结果的折集
 ---
 
 # Candidate Report

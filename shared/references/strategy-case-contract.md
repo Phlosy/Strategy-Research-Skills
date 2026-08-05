@@ -9,6 +9,7 @@ Strategy Case 是四个 SR Skill 的最小共享状态，不是把全部研究�
 - `artifact_id`、`artifact_type`、`created_at`。
 - `case_status`: `idea`、`draft`、`candidate`、`challenger`、`frozen`、`stopped` 或 `rejected`。
 - `language`: 默认 `zh-CN`，可由用户持久覆盖。
+- `mode`: `standard` 或 `lightweight`，由 Alex 按复杂度选择并在 Case 中记录。
 - `role_execution`: `isolated` 或 `sequential-fallback`。
 - `exploratory`: 布尔值，后续阶段只能继承或升级为 true，不能静默清除。
 - `decision_owner`: 固定为 `user`。
@@ -31,3 +32,7 @@ Strategy Case 是四个 SR Skill 的最小共享状态，不是把全部研究�
 ## 完整性检查
 
 交接前计算文件 SHA-256，验证父文件仍存在且哈希一致，并验证报告引用的每个 Evidence ID 都存在于账本。若无法满足，输出阻断原因，不猜测缺失状态。
+
+生成工件必须写入 `output-paths.md` 规定的目录，路径按相对项目根记录；禁止写入 Skill 安装目录。
+
+交接前必须运行 `scripts/validate_handoff.py <父工件> <子工件>`：父文档的未解决分歧与 Evidence ID 未被逐项引用，或父/基 SHA-256 未记录时阻断交接。预注册进入实现或实验前运行 `scripts/validate_gates.py preregistration <文档>`，未通过视为未确认。

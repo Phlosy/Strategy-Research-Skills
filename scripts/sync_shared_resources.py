@@ -12,12 +12,16 @@ from pathlib import Path
 SKILLS = ("sr-create", "sr-research", "sr-experiment", "sr-freeze")
 SHARED_FILES = (
     "references/evidence-source-protocol.md",
+    "references/handoff-recommendation.md",
     "references/language-policy.md",
     "references/lifecycle-gates.md",
+    "references/output-paths.md",
     "references/role-roster.md",
     "references/strategy-case-contract.md",
     "assets/evidence-ledger-template.jsonl",
     "assets/strategy-case-template.md",
+    "scripts/validate_gates.py",
+    "scripts/validate_handoff.py",
     "scripts/validate_evidence_ledger.py",
 )
 DEFAULT_MANIFEST = {relative: list(SKILLS) for relative in SHARED_FILES}
